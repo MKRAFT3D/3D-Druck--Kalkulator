@@ -29,7 +29,7 @@
  --label:light-dark(#000000,#ffffff);--sec:light-dark(#6c6c72,#98989f);--ter:light-dark(#c4c4c7,#48484a);
  --sep:light-dark(rgba(60,60,67,.22),rgba(84,84,88,.6));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
  --blue:light-dark(#007aff,#0a84ff);--green:light-dark(#34c759,#30d158);--red:light-dark(#ff3b30,#ff453a);--orange:light-dark(#ff9500,#ff9f0a);
- --purple:light-dark(#af52de,#bf5af2);--teal:light-dark(#30b0c7,#40c8e0);--pink:light-dark(#ff2d55,#ff375f);--gray:#8e8e93;
+ --purple:light-dark(#af52de,#bf5af2);--teal:light-dark(#30b0c7,#40c8e0);--pink:light-dark(#ff2d55,#ff375f);--indigo:light-dark(#5856d6,#5e5ce6);--yellow:light-dark(#ffcc00,#ffd60a);--gray:#8e8e93;
  --bar:light-dark(rgba(249,249,249,.86),rgba(22,22,22,.86));--shadow:light-dark(0 1px 3px rgba(0,0,0,.06),none)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -186,17 +186,53 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .colors{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px}
 .colors button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .colors button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--blue)}
+
+.hdr-btns{display:flex;gap:18px;align-items:flex-end}
+.ico{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;flex:none;color:#fff}
+.ico svg{width:18px;height:18px}
+details.gd{position:relative}
+details.gd+details.gd::before{content:"";position:absolute;top:0;left:58px;right:0;height:1px;transform:scaleY(.5);background:var(--sep)}
+details.gd summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 16px;cursor:pointer;font-size:17px}
+details.gd summary::-webkit-details-marker{display:none}
+details.gd summary .l{flex:1}
+details.gd summary .l small{display:block;font-size:13px;color:var(--sec)}
+details.gd summary .chev{transition:transform .2s}
+details.gd[open] summary .chev{transform:rotate(90deg)}
+details.gd summary:active{background:var(--fill)}
+.gbody{padding:2px 16px 16px 60px;font-size:15px;line-height:1.45}
+.gbody p{margin:0 0 10px}
+.gbody h4{font-size:13px;color:var(--sec);text-transform:uppercase;font-weight:500;margin:14px 0 8px}
+.steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px;counter-reset:st}
+.steps li{display:flex;gap:10px;align-items:flex-start;counter-increment:st}
+.steps li::before{content:counter(st);flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.kbd{display:inline-flex;align-items:center;gap:4px;background:var(--fill);border-radius:6px;padding:1px 6px;font-weight:600;white-space:nowrap}
+.kbd svg{width:15px;height:15px;color:var(--blue)}
+.tip{background:var(--fill);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:14px}
+.welcome{padding:8px 4px 0;text-align:center}
+.welcome .big{width:84px;height:84px;border-radius:20px;margin:18px auto 14px;display:grid;place-items:center;color:#fff}
+.welcome .big svg{width:46px;height:46px}
+.welcome h2{font-size:28px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.welcome>p{color:var(--sec);margin:0 auto 18px;max-width:30em;font-size:16px;line-height:1.45}
+.welcome .group{text-align:left}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;font-size:15px;line-height:1.4}
+.feat+.feat{border-top:.5px solid var(--sep)}
+.feat b{display:block;font-size:16px}
+.dots{display:flex;justify-content:center;gap:7px;margin:18px 0 12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ter)}
+.dots i.on{background:var(--label)}
+.wnav{display:grid;gap:10px;padding-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1 id="title">Schnell</h1><button class="hbtn" id="hAction" type="button"></button></header>
+<header><h1 id="title">Schnell</h1><span class="hdr-btns"><button class="hbtn" id="hHelp" type="button">Hilfe</button><button class="hbtn" id="hAction" type="button"></button></span></header>
 
 <main>
 <!-- ============ SCHNELL ============ -->
 <div id="v-quick" class="cols">
  <div>
+  <div id="startBox" hidden></div>
   <div class="gh">Wie groß ungefähr?</div>
   <div class="group">
    <div class="seg four" id="qSizes" style="margin-block:10px">
@@ -312,7 +348,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
  <div class="group" id="filEx" style="margin-top:20px"></div>
  <div class="gh" id="filSum">Deine Spulen</div>
  <div class="group" id="filList"></div>
- <div class="gf">Antippen zum Bearbeiten. Nach einem Druck beim Ergebnis auf „Filament abbuchen“ tippen, dann stimmt die Restmenge.</div>
+ <div class="gf">Antippen zum Bearbeiten. Nach einem Druck beim Ergebnis auf „Filament abbuchen“ tippen, dann stimmt die Restmenge.<br><br><b>Deine Filamente sind nur auf diesem Gerät gespeichert.</b> Für ein anderes Handy: Mehr → Backup.</div>
 </div>
 
 <!-- ============ DRUCKER ============ -->
@@ -320,11 +356,17 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
  <div class="group" id="prnEx" style="margin-top:20px"></div>
  <div class="gh">Deine Drucker</div>
  <div class="group" id="prnList"></div>
- <div class="gf">Der Stromverbrauch ist ein Durchschnitt über den ganzen Druck. Genauer misst du ihn mit einem Steckdosen-Messgerät.</div>
+ <div class="gf">Der Stromverbrauch ist ein Durchschnitt über den ganzen Druck. Genauer misst du ihn mit einem Steckdosen-Messgerät.<br><br><b>Deine Drucker sind nur auf diesem Gerät gespeichert.</b></div>
 </div>
 
 <!-- ============ MEHR ============ -->
 <div id="v-more" hidden>
+ <div class="gh">Hilfe</div>
+ <div class="group">
+  <button class="row tap" type="button" data-help="1"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg></span><span class="l">Anleitung<small>Alles Schritt für Schritt erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
+  <button class="row tap" type="button" data-welcome="1"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="l">Als App aufs Handy<small>Willkommens-Hinweise nochmal ansehen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
+ </div>
+
  <div class="gh">Gespeicherte Preise</div>
  <div class="group" id="histList"></div>
 
@@ -354,7 +396,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
  </div>
  <div class="gf">Der Satz ist ein Vorschlag. Ändere ihn oder lass das Feld leer, wenn du keinen Schlusssatz willst.</div>
 
- <div class="gh">Wo sind meine Daten?</div>
+ <div class="gh">Wo sind meine Daten? Nur auf diesem Gerät</div>
  <div class="group">
   <div class="row" style="padding-block:12px;display:block;font-size:15px;line-height:1.45">Deine Filamente, Drucker und Preise sind <b>nur auf diesem Gerät</b> in diesem Browser gespeichert. Nicht im Internet und nicht bei GitHub. Jeder Freund hat seine eigenen Daten.<br><br><b>Wichtig fürs iPhone:</b> Öffne die Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Dann ist sie wie eine App da, und Safari löscht die Daten nicht, wenn du sie mal länger nicht benutzt.</div>
   <button class="row link" type="button" id="bkCopy">Backup kopieren</button>
@@ -368,7 +410,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
  </div>
 
  <div class="group" style="margin-top:26px">
-  <button class="row link" type="button" id="introAgain">Anleitung wieder anzeigen</button>
+  <button class="row link" type="button" id="introAgain">Kurz-Anleitung bei „Genau“ wieder anzeigen</button>
   <button class="row link danger" type="button" id="reset">Alle Daten löschen</button>
  </div>
  <div class="gf">Drucker-Vorlagen und Beispiel-Spulen sind ca.-Angaben. Bitte an deine Situation anpassen.</div>
@@ -420,6 +462,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
     <label class="row"><span class="l">Düsen-Verschleiß<small>1 = normal, 3 = Carbon/Glasfaser</small></span><span class="v"><input id="f-wf" inputmode="decimal" placeholder="1"><span>×</span></span></label>
    </div>
    <div class="gf">Wird beim Material automatisch gesetzt. Technische Filamente wie ABS, ASA, PA oder PC brauchen ein heißeres Druckbett und eine heißere Düse und verbrauchen deshalb mehr Strom. Carbon- und Glasfaser-Filamente schleifen die Düse ab, das kostet mehr Wartung. Dichte und Durchmesser braucht es nur, wenn der Slicer Meter statt Gramm angibt (z. B. Cura).</div>
+   <div class="gf">Wird nur auf diesem Gerät gespeichert.</div>
    <div class="group" style="margin-top:26px" id="fDanger">
     <button class="row link" type="button" id="f-full">Neue Spule: wieder voll</button>
     <button class="row link danger" type="button" id="f-del">Filament löschen</button>
@@ -446,9 +489,180 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
     <label class="row"><span class="l">Wartung<small>Düsen, Platte, Riemen</small></span><span class="v"><input id="p-maint" inputmode="decimal" placeholder="0,05"><span>€/h</span></span></label>
    </div>
    <div class="gf" id="pPerH"></div>
+   <div class="gf">Wird nur auf diesem Gerät gespeichert.</div>
    <div class="group" style="margin-top:26px" id="pDanger"><button class="row link danger" type="button" id="p-del">Drucker löschen</button></div>
   </div>
  </form>
+</dialog>
+
+
+<!-- Willkommen -->
+<dialog class="sheet" id="wSheet">
+ <div class="sbody" style="padding-top:8px">
+  <div class="wpage" data-p="0"><div class="welcome">
+   <div class="big" style="background:linear-gradient(160deg,#0a84ff,#0a5bd6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div>
+   <h2>Willkommen!</h2>
+   <p>Dieser Rechner sagt dir, was ein 3D-Druck wirklich kostet und was du dafür verlangen kannst.</p>
+   <div class="group">
+    <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span><b>Schnell</b>Preis in 10 Sekunden schätzen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Slicer-Datei laden, alle Kosten werden eingerechnet.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span><span><b>Teilen</b>Fertige Preis-Nachricht für WhatsApp.</span></div>
+   </div>
+  </div></div>
+  <div class="wpage" data-p="1" hidden><div class="welcome">
+   <div class="big" style="background:linear-gradient(160deg,#8e8e93,#636366)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></div>
+   <h2>Deine Daten bleiben bei dir</h2>
+   <p>Alles, was du einträgst, wird <b>nur auf diesem Handy</b> gespeichert. Nichts geht ins Internet.</p>
+   <div class="group">
+    <div class="feat"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Eigene Daten</b>Jeder hat seine eigenen Filamente, Drucker und Preise.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span><b>Beispiele</b>Was orange mit „Beispiel“ markiert oder grau ist, ist nur zum Ausprobieren. Trag deine eigenen Werte ein.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><span><b>Backup</b>Unter „Mehr“ kannst du deine Daten sichern und aufs nächste Handy mitnehmen.</span></div>
+   </div>
+  </div></div>
+  <div class="wpage" data-p="2" hidden><div class="welcome">
+   <div class="big" style="background:linear-gradient(160deg,#ff9f0a,#e67e00)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2>So funktioniert's</h2>
+   <p>Unten auf dem Bildschirm sind fünf Bereiche. Oben rechts findest du immer <b>Hilfe</b>.</p>
+   <div class="group">
+    <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span><b>Schnell</b>Grobe Preisfrage in Sekunden beantworten.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Slicer-Datei laden und exakt rechnen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Filamente</b>Deine Spulen mit Preis und Restmenge.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span><b>Drucker</b>Dein Drucker aus fast 100 Modellen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span><b>Mehr</b>Strompreis, Startwerte, gespeicherte Preise, Backup, Anleitung.</span></div>
+   </div>
+   <div class="gh" style="text-align:left">Deine ersten Schritte</div>
+   <div class="group" style="text-align:left;padding:14px 16px 4px;font-size:15px;line-height:1.45"><ol class="steps">
+    <li><span><b>Strompreis</b> eintragen (steht auf der Stromrechnung).</span></li>
+    <li><span><b>Deinen Drucker</b> suchen und hinzufügen.</span></li>
+    <li><span><b>Deine Filamente</b> mit echtem Preis anlegen.</span></li>
+    <li><span><b>Beispiele löschen</b>, wenn du sie nicht mehr brauchst.</span></li>
+    <li><span><b>Ersten Preis</b> bei „Schnell“ ausrechnen.</span></li>
+   </ol></div>
+   <div class="gf" style="text-align:left">Bei „Schnell“ zeigt dir eine Checkliste, was noch fehlt.</div>
+  </div></div>
+  <div class="wpage" data-p="3" hidden><div class="welcome">
+   <div class="big" style="background:linear-gradient(160deg,#34c759,#248a3d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+   <h2>Als App aufs Handy</h2>
+   <p>Mit einem eigenen Symbol auf dem Home-Bildschirm öffnest du den Rechner wie eine App. Ohne App Store und kostenlos.</p>
+   <div class="group" style="padding:14px 16px 4px;font-size:15px;line-height:1.45"><div class="appsteps"></div></div>
+  </div></div>
+  <div class="dots" id="wDots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="wnav"><button class="btn pri" type="button" id="wNext">Weiter</button><button class="btn soft" type="button" id="wSkip">Überspringen</button></div>
+ </div>
+</dialog>
+
+<!-- Anleitung -->
+<dialog class="sheet" id="gSheet">
+ <div class="shead"><span></span><b>Anleitung</b><button type="button" class="r" data-close>Fertig</button></div>
+ <div class="sbody">
+  <div class="gf" style="padding-top:14px">Tippe ein Thema an, um es aufzuklappen.</div>
+  <div class="gh" style="margin-top:14px">Rechnen</div>
+  <div class="group"><details class="gd" id="gStart"><summary><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span class="l">Schnellstart<small>Oberfläche und erste Schritte</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<h4 style="margin-top:0">Die Oberfläche</h4>
+<p>Unten sind fünf Bereiche: <span class="kbd">Schnell</span> für grobe Schätzungen, <span class="kbd">Genau</span> für exakte Preise, <span class="kbd">Filamente</span> für deine Spulen, <span class="kbd">Drucker</span> für deine Drucker und <span class="kbd">Mehr</span> für Einstellungen und Backup. Oben rechts ist immer <span class="kbd">Hilfe</span>.</p>
+<p>Werte änderst du, indem du einfach auf die Zahl rechts in einer Zeile tippst. <b>Graue, schräge</b> Zahlen sind Beispiele. Was <b>orange „Beispiel“</b> heißt, ist zum Ausprobieren da.</p>
+<h4>Deine ersten Schritte</h4>
+<ol class="steps">
+<li><span><b>Strompreis</b> bei „Schnell“ eintragen.</span></li>
+<li><span><span class="kbd">Drucker</span> → <span class="kbd">Hinzufügen</span> → Modell suchen → <span class="kbd">Sichern</span>.</span></li>
+<li><span><span class="kbd">Filamente</span> → <span class="kbd">Hinzufügen</span> → Spule suchen → echten Preis eintragen → <span class="kbd">Sichern</span>.</span></li>
+<li><span>Beispiel-Spulen und -Drucker mit <b>„Alle Beispiele löschen“</b> entfernen.</span></li>
+<li><span>Bei <span class="kbd">Schnell</span> einen ersten Preis ausrechnen. Fertig!</span></li>
+</ol>
+<div class="tip">Alle Einstellungen, Drucker und Filamente sind <b>immer nur auf diesem Gerät</b> gespeichert.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span class="l">Schnell schätzen<small>Preis in 10 Sekunden</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p>Für die Frage „Was würde das kosten?“, wenn du noch nicht gesliced hast.</p>
+<ol class="steps">
+<li><span>Unten auf <span class="kbd">Schnell</span> tippen.</span></li>
+<li><span>Bei „Wie groß ungefähr?“ <b>Mini, Klein, Mittel</b> oder <b>Groß</b> antippen. Oder Gewicht und Druckzeit selbst eintippen, wenn du sie kennst.</span></li>
+<li><span>Filament wählen: deine eigene Spule oder eine Material-Vorlage wie „PETG · ca. 22 €/kg“.</span></li>
+<li><span>Rechts bzw. unten siehst du sofort <b>drei Preise</b>: Selbstkosten, Freunde und Verkauf.</span></li>
+<li><span><span class="kbd">Freundschaftspreis teilen</span> schickt den Preis direkt per WhatsApp.</span></li>
+</ol>
+<div class="tip">Die Druckzeit kannst du als <b>2,5</b> oder <b>2:30</b> eingeben, beides heißt 2 Stunden 30 Minuten.</div>
+<p>Mit <span class="kbd">Genauer rechnen</span> übernimmst du alles in die genaue Kalkulation.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span class="l">Genau rechnen<small>Mit allen Kosten</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span>Unten auf <span class="kbd">Genau</span> tippen und oben rechts auf <span class="kbd">Neu</span>.</span></li>
+<li><span>Bei „Slicer-Datei“ auf <b>Datei auswählen</b> tippen. Zeit, Gewicht und Filamente werden automatisch eingetragen. Ohne Datei trägst du sie einfach selbst ein.</span></li>
+<li><span>Prüfen, ob das <b>richtige Filament</b> ausgewählt ist. Bei mehreren Farben gibt es mehrere Zeilen.</span></li>
+<li><span><b>Deine Arbeit</b>: Minuten fürs Vorbereiten und Nacharbeiten eintragen. Für Freunde gratis? Stundenlohn auf 0 setzen.</span></li>
+<li><span><b>Extras</b> wie Magnete oder Schrauben, Verpackung und Versand eintragen, falls nötig.</span></li>
+<li><span>Bei „Preis“ wählen: <b>Selbstkosten</b>, <b>Freunde</b> (+15 %) oder <b>Verkauf</b> (+40 %).</span></li>
+<li><span>Unten steht der Preis mit der genauen Aufteilung. <span class="kbd">Preis teilen</span> schickt ihn weiter.</span></li>
+</ol>
+<div class="tip">Mit dem Schalter <b>Profi-Optionen</b> stellst du Ausschuss, Fehldruck-Risiko, Trocknen, Rundung und PayPal-Gebühren ein.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/></svg></span><span class="l">Slicer-Datei bekommen<small>Für jeden Slicer erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p>Die Datei muss <b>gesliced</b> sein, sonst stehen keine Zeiten drin. So exportierst du sie:</p>
+<h4>Bambu Studio / OrcaSlicer</h4>
+<ol class="steps"><li><span>Auf <b>Platte slicen</b> klicken.</span></li><li><span>Oben rechts neben „Drucken“ auf den kleinen Pfeil → <b>Druckplatte exportieren</b> bzw. „Export plate sliced file“.</span></li><li><span>Du bekommst eine <b>.gcode.3mf</b>-Datei. Mehrere Platten werden zusammengerechnet.</span></li></ol>
+<h4>PrusaSlicer / SuperSlicer</h4>
+<ol class="steps"><li><span><b>Slicen</b> klicken.</span></li><li><span><b>G-Code exportieren</b>. Du bekommst .gcode oder .bgcode.</span></li></ol>
+<h4>Cura</h4>
+<ol class="steps"><li><span><b>Slice</b> klicken.</span></li><li><span><b>Save to Disk</b> bzw. „Auf Datenträger speichern“ → .gcode.</span></li></ol>
+<h4>Creality Print, Elegoo, Anycubic, QIDI</h4>
+<ol class="steps"><li><span>Slicen und dann <b>G-Code exportieren</b>.</span></li></ol>
+<h4>Datei aufs Handy bringen</h4>
+<p>iPhone: per <b>AirDrop</b> oder in <b>iCloud Drive</b> speichern. Android: per <b>Google Drive</b> oder USB. Danach im Kalkulator auf <b>Datei auswählen</b> → „Durchsuchen“ bzw. „Dateien“.</p>
+<div class="tip">Am Computer kannst du die Datei auch einfach auf das Feld „Datei auswählen“ ziehen.</div></div></details></div>
+  <div class="gh">Einrichten</div>
+  <div class="group"><details class="gd"><summary><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span class="l">Filamente anlegen<small>Deine Spulen und Preise</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span>Unten auf <span class="kbd">Filamente</span> tippen und oben rechts auf <span class="kbd">Hinzufügen</span>.</span></li>
+<li><span>Oben in der <b>Suche</b> deine Spule eintippen, z. B. „Bambu PLA“ oder „PETG“, und antippen. Material und ca.-Preis werden eingetragen.</span></li>
+<li><span><b>Name</b> und <b>Farbe</b> anpassen.</span></li>
+<li><span>Den <b>echten Preis</b> deiner Spule eintragen, am besten mit Versandkosten.</span></li>
+<li><span>Bei „Noch übrig“ die Restmenge eintragen. Leer lassen heißt: volle Spule.</span></li>
+<li><span>Oben rechts auf <span class="kbd">Sichern</span> tippen.</span></li>
+</ol>
+<div class="tip"><b>Mehr Strom</b> und <b>Düsen-Verschleiß</b> werden je nach Material automatisch gesetzt. ABS, ASA, PA und PC brauchen mehr Hitze, Carbon- und Glasfaser-Filamente schleifen die Düse ab.</div>
+<p>Antippen öffnet eine Spule zum Bearbeiten. Unten im Fenster: <b>Neue Spule: wieder voll</b> oder <b>Löschen</b>.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span class="l">Drucker anlegen<small>Fast 100 Modelle zur Auswahl</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span>Unten auf <span class="kbd">Drucker</span> tippen und oben rechts auf <span class="kbd">Hinzufügen</span>.</span></li>
+<li><span>Dein Modell in die <b>Suche</b> tippen, z. B. „P1S“, „Ender“ oder „Prusa“, und antippen.</span></li>
+<li><span>Wenn du es weißt: deinen <b>echten Kaufpreis</b> eintragen.</span></li>
+<li><span><span class="kbd">Sichern</span> tippen.</span></li>
+</ol>
+<div class="tip">Der Stromverbrauch in der Liste ist ein ca.-Durchschnitt. Ganz genau wird es mit einem <b>Steckdosen-Messgerät</b> (ca. 10–15 €): einen ganzen Druck messen, die kWh durch die Stunden teilen und mal 1000 nehmen, das ergibt die Watt.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v5.5"/></svg></span><span class="l">Strompreis finden<small>Jeder zahlt etwas anderes</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span>Deine letzte <b>Stromrechnung</b> oder die App deines Stromanbieters öffnen.</span></li>
+<li><span>Den <b>Arbeitspreis</b> suchen, er steht in <b>ct/kWh</b>, z. B. „34,5 ct/kWh“. Nicht den Grundpreis nehmen.</span></li>
+<li><span>Die Zahl bei <b>Dein Strompreis</b> eintragen (bei „Schnell“, „Genau“ oder unter „Mehr“). Sie gilt dann überall.</span></li>
+</ol>
+<div class="tip">Wer Solarstrom vom eigenen Dach nutzt, kann einen niedrigeren Wert eintragen, z. B. 8–10 ct.</div></div></details><details class="gd" id="gApp"><summary><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="l">Als App aufs Handy<small>Eigenes Symbol auf dem Home-Bildschirm</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody"><div class="appsteps"></div></div></details></div>
+  <div class="gh">Nach dem Rechnen</div>
+  <div class="group"><details class="gd"><summary><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span><span class="l">Preis per WhatsApp schicken<small>Fertige Nachricht mit einem Tipp</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span>Bei „Genau“ auf <span class="kbd">Preis teilen</span> tippen, bei „Schnell“ auf <span class="kbd">Freundschaftspreis teilen</span>.</span></li>
+<li><span>Auf dem Handy öffnet sich das <b>Teilen-Menü</b>. Dort <b>WhatsApp</b> und den Kontakt wählen.</span></li>
+<li><span>Am Computer wird die Nachricht <b>kopiert</b>. In WhatsApp dann einfach einfügen.</span></li>
+</ol>
+<p>Unter dem Ergebnis siehst du vorher, wie die Nachricht aussieht. Schlusssatz und Emojis stellst du unter <span class="kbd">Mehr</span> ein.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><span class="l">Speichern & Filament abbuchen<small>Verlauf und Restmengen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p><b>Speichern</b> legt die Kalkulation unter <span class="kbd">Mehr</span> → „Gespeicherte Preise“ ab. Antippen öffnet sie wieder.</p>
+<p><b>Filament abbuchen</b> zieht die verbrauchten Gramm (plus Ausschuss) von deinen Spulen ab. Tippe zweimal, damit es nicht aus Versehen passiert. So siehst du bei „Filamente“ immer, wie viel noch da ist.</p>
+<div class="tip">Wird eine Spule knapp, warnt der Kalkulator beim Rechnen.</div></div></details></div>
+  <div class="gh">Gut zu wissen</div>
+  <div class="group"><details class="gd"><summary><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="l">Wo sind meine Daten?<small>Backup und Handywechsel</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p>Alles, was du einträgst, wird <b>nur auf diesem Gerät</b> im Browser gespeichert. Es geht nichts ins Internet, nicht zu GitHub und nicht an den Ersteller. Jeder Freund hat seine eigenen Daten.</p>
+<h4>Daten aufs neue Handy mitnehmen</h4>
+<ol class="steps">
+<li><span>Auf dem alten Handy: <span class="kbd">Mehr</span> → <b>Backup kopieren</b>.</span></li>
+<li><span>Den Text dir selbst schicken, z. B. per Notiz, E-Mail oder WhatsApp an dich.</span></li>
+<li><span>Auf dem neuen Handy: <span class="kbd">Mehr</span> → Text ins Feld <b>„Backup-Text hier einfügen“</b> → <b>Eingefügtes Backup laden</b>.</span></li>
+</ol>
+<div class="tip"><b>Achtung:</b> Wenn du im Browser „Verlauf und Websitedaten löschen“ wählst, sind die Daten weg. Mach vorher ein Backup.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H6.5l6 8-6 8H17"/></svg></span><span class="l">Was wird alles berechnet?<small>Die Rechnung erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<ol class="steps">
+<li><span><b>Material</b>: Gramm × Preis pro Gramm deiner Spule, plus Ausschuss.</span></li>
+<li><span><b>Strom</b>: Watt des Druckers × Stunden (plus Aufheizen) × Strompreis. Bei ABS, ASA usw. mehr, wegen höherer Temperaturen. Dazu der Trockner, wenn eingetragen.</span></li>
+<li><span><b>Drucker-Verschleiß</b>: Kaufpreis geteilt durch die Lebensdauer in Stunden, plus Wartung (Düsen, Platte, Riemen). Bei Carbon-Filament mehr.</span></li>
+<li><span><b>Fehldruck-Risiko</b>: Ein Teil der Drucke geht schief, der wird anteilig mitbezahlt.</span></li>
+<li><span><b>Deine Arbeit</b>: Minuten × Stundenlohn.</span></li>
+<li><span><b>Extras und Verpackung</b>.</span></li>
+<li><span>Alles zusammen ergibt die <b>Selbstkosten</b>. Darauf kommt dein <b>Aufschlag</b>, dann <b>Versand</b> (ohne Aufschlag) und eventuell die <b>PayPal-Gebühr</b>. Am Ende wird aufgerundet.</span></li>
+</ol></div></details><details class="gd"><summary><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span class="l">Häufige Fragen<small>Wenn etwas nicht passt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<h4>Der Preis wirkt zu hoch</h4><p>Meist ist es die <b>Arbeitszeit</b>. Für Freunde den Stundenlohn auf 0 setzen oder die Minuten verkleinern.</p>
+<h4>Die Datei wird nicht erkannt</h4><p>Ist sie gesliced? Nur fertig geslicte Dateien (.gcode, .bgcode, .gcode.3mf) enthalten Zeit und Gewicht. Eine normale Projekt-.3mf oder .stl geht nicht.</p>
+<h4>Falsches Filament zugeordnet</h4><p>Einfach in der Filament-Zeile die richtige Spule auswählen.</p>
+<h4>Was bedeutet „Beispiel“?</h4><p>Vorausgefüllte Werte zum Ausprobieren. Graue, schräge Zahlen sind Beispielwerte, bis du eigene einträgst. Beispiel-Spulen und -Drucker kannst du mit einem Tipp löschen.</p>
+<h4>Ich will von vorne anfangen</h4><p><span class="kbd">Mehr</span> → ganz unten <b>Alle Daten löschen</b>.</p></div></details></div>
+ </div>
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
@@ -555,7 +769,7 @@ let view='quick';
 function show(v){view=v;fillKwh();Object.keys(VIEWS).forEach(x=>$('#v-'+x).hidden=x!==v);$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
  $('#title').textContent=VIEWS[v][0];const hb=$('#hAction');hb.textContent=VIEWS[v][1];hb.hidden=!VIEWS[v][1];delete hb.dataset.armed;hb.style.color='';
  $('#pill').hidden=!(v==='calc'||v==='quick');
- if(v==='quick'){fillQuick();updQuick()}if(v==='calc'){fillJob();update()}if(v==='fil')renderFils();if(v==='prn')renderPrns();if(v==='more'){renderHist();fillSettings()}
+ if(v==='quick'){fillQuick();updQuick();renderStart()}if(v==='calc'){fillJob();update()}if(v==='fil')renderFils();if(v==='prn')renderPrns();if(v==='more'){renderHist();fillSettings()}
  window.scrollTo(0,0);try{localStorage.setItem(KEY+'.tab',v)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 $('#pill').addEventListener('click',()=>$(view==='quick'?'#qres':'#result').scrollIntoView({behavior:'smooth',block:'start'}));
@@ -903,9 +1117,67 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
  if(t.id==='s-emoji'){S.settings.emoji=t.checked;save()}});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.jp){S.job.printer=e.target.value;save();updQuick()}});
 
+/* ---------- Willkommen & Anleitung ---------- */
+const UA=navigator.userAgent||'';
+const isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(UA);
+const isStandalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok/i.test(UA);
+const SHK='<span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>Teilen</span>';
+const KB=t=>`<span class="kbd">${t}</span>`;
+function appSteps(){
+ const ios=`<h4 style="margin-top:0">iPhone &amp; iPad</h4><ol class="steps">
+  <li><span>Diese Seite in <b>Safari</b> öffnen. Wurde sie in WhatsApp geöffnet: unten rechts auf das <b>Kompass-Symbol</b> bzw. „In Safari öffnen“ tippen.</span></li>
+  <li><span>Unten in der Mitte auf ${SHK} tippen (Quadrat mit Pfeil nach oben). Bei neuem Safari evtl. erst auf ${KB('···')} tippen.</span></li>
+  <li><span>Etwas nach unten scrollen und <b>„Zum Home-Bildschirm“</b> antippen.</span></li>
+  <li><span>Oben rechts auf <b>„Hinzufügen“</b> tippen. Fertig! Das blaue Würfel-Symbol „Druckpreis“ liegt jetzt auf deinem Home-Bildschirm.</span></li></ol>`;
+ const and=`<h4 style="margin-top:${isIOS?'14px':'0'}">Android</h4><ol class="steps">
+  <li><span>Diese Seite in <b>Chrome</b> öffnen.</span></li>
+  <li><span>Oben rechts auf die <b>drei Punkte</b> ${KB('⋮')} tippen.</span></li>
+  <li><span><b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b> antippen.</span></li>
+  <li><span>Mit <b>„Hinzufügen“</b> bzw. „Installieren“ bestätigen. Das Symbol liegt jetzt bei deinen Apps.</span></li></ol>`;
+ const pc=`<h4 style="margin-top:14px">Computer</h4><p>In Chrome oder Edge oben in der Adresszeile auf das kleine <b>Installieren-Symbol</b> klicken. Oder einfach ein Lesezeichen setzen.</p>`;
+ let top='';
+ if(isStandalone)top=`<div class="tip" style="background:color-mix(in srgb,var(--green) 18%,transparent)"><b>Super, du nutzt den Rechner schon als App.</b> Hier musst du nichts mehr tun.</div>`;
+ else if(inApp)top=`<div class="tip"><b>Du bist gerade in einer anderen App</b> (z. B. WhatsApp). Öffne die Seite zuerst im richtigen Browser, siehe Schritt 1.</div>`;
+ const why=`<div class="tip">Darum lohnt sich das: Safari löscht Daten von Webseiten, die man länger als 7 Tage nicht öffnet. Als App auf dem Home-Bildschirm passiert das nicht.</div>`;
+ return top+(isAndroid?and+ios.replace('margin-top:0','margin-top:14px'):ios+and)+(isIOS||isAndroid?'':pc)+why}
+$$('.appsteps').forEach(el=>el.innerHTML=appSteps());
+let wp=0;
+function wShow(i){wp=i;$$('#wSheet .wpage').forEach(p=>p.hidden=+p.dataset.p!==i);$$('#wDots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#wNext').textContent=i===3?'Los geht’s':'Weiter';$('#wSkip').hidden=i===3;$('#wSheet').scrollTop=0}
+function wClose(){S.ui.welcomed=true;save();closeSheet($('#wSheet'))}
+$('#wNext').addEventListener('click',()=>{if(wp<3)wShow(wp+1);else wClose()});
+
+/* Checkliste "Erste Schritte" bei Schnell */
+function renderStart(){const box=$('#startBox');if(!box)return;
+ const items=[
+  ['Strompreis eintragen',!isEx('kwh'),'kwh'],
+  ['Deinen Drucker hinzufügen',S.printers.some(p=>!p.ex),'prn'],
+  ['Deine Filamente anlegen',S.filaments.some(f=>!f.ex),'fil'],
+  ['Beispiele löschen',!S.filaments.some(f=>f.ex)&&!S.printers.some(p=>p.ex),'ex'],
+  ['Ersten genauen Preis speichern',S.history.length>0,'calc']];
+ const done=items.filter(x=>x[1]).length;
+ box.hidden=S.ui.startHidden||done===items.length;if(box.hidden)return;
+ box.innerHTML=`<div class="gh">Erste Schritte · ${done} von ${items.length}</div><div class="group">${items.map(([t,ok,go])=>`<button class="row tap" type="button" data-start="${go}"><span class="ico" style="background:${ok?'var(--green)':'var(--fill)'};color:${ok?'#fff':'var(--sec)'}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="l" style="${ok?'color:var(--sec);text-decoration:line-through':''}">${t}</span>${ok?'':CHEV}</button>`).join('')}<button class="row link" type="button" data-start="hide" style="font-size:15px">Checkliste ausblenden</button></div><div class="gf">Alles, was du einträgst, bleibt nur auf diesem Gerät gespeichert.</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const g=b.dataset.start;
+ if(g==='hide'){S.ui.startHidden=true;save();renderStart();return}
+ if(g==='kwh'){const el=$('#v-quick [data-kwh]');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus(),350);return}
+ if(g==='ex'){show(S.filaments.some(f=>f.ex)?'fil':'prn');return}
+ if(g==='prn'){show('prn');openP(null);return}
+ if(g==='fil'){show('fil');openF(null);return}
+ show(g)});
+$('#wSkip').addEventListener('click',wClose);
+$('#wSheet').addEventListener('close',()=>{S.ui.welcomed=true;save()});
+function openWelcome(){wShow(0);openSheet($('#wSheet'))}
+function openHelp(id){$$('#gSheet details').forEach(d=>d.open=false);openSheet($('#gSheet'));if(id){const d=$('#'+id);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}}}
+$('#hHelp').addEventListener('click',()=>openHelp());
+document.addEventListener('click',e=>{const h=e.target.closest('[data-help]'),w=e.target.closest('[data-welcome]');if(h)openHelp(h.dataset.help==='1'?'':h.dataset.help);if(w)openWelcome()});
+$$('#gSheet details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#gSheet details').forEach(o=>{if(o!==d)o.open=false})}));
+
 /* ---------- Start ---------- */
 let tab='quick';try{tab=localStorage.getItem(KEY+'.tab')||'quick'}catch(e){}
 show(VIEWS[tab]?tab:'quick');
+if(!S.ui.welcomed)setTimeout(openWelcome,350);
 }
 </script>
 </body>
