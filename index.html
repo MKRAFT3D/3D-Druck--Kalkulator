@@ -51,10 +51,15 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .group{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 .row{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;position:relative;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left}
 .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;transform:scaleY(.5);background:var(--sep)}
-.row>.l{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row>.l{flex:1 1 auto;padding-block:10px;line-height:1.25}
 .row>.l small{display:block;font-size:13px;color:var(--sec);white-space:normal}
 .row input:not([type=checkbox]):not([type=color]),.row select{font:inherit;font-size:17px;color:var(--label);background:transparent;border:0;outline:0;text-align:right;padding:12px 0;min-height:46px;width:100%;-webkit-appearance:none;appearance:none}
-.row input::placeholder{color:var(--ter)}
+.row input::placeholder{color:var(--sec);opacity:.75;font-style:italic}
+.ex{display:inline-block;font-size:12px;font-weight:600;line-height:1;color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,transparent);border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:2px;font-style:normal}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:15px;line-height:1.4}
+.banner .ex{margin:2px 0 0;flex:none}
+.banner b{display:block}
+.banner button{font:inherit;font-size:15px;color:var(--blue);background:none;border:0;padding:6px 0 0;cursor:pointer}
 .row .v{flex:0 1 auto;max-width:60%;display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--sec)}
 .row .v input{width:4.6em}
 .row .v.wide{flex:1 1 60%}
@@ -70,7 +75,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .row.tap:active,.row.link:active{background:var(--fill)}
 .chev{width:8px;height:13px;flex:none;color:var(--ter)}
 .check{width:16px;height:16px;flex:none;color:var(--blue)}
-.dot{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.14),rgba(255,255,255,.32))}
 .dot.sm{width:14px;height:14px}
 .minus{font:inherit;font-size:22px;line-height:1;color:var(--red);background:none;border:0;padding:8px 0;cursor:pointer}
 .time{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--sec)}
@@ -237,6 +242,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
    </div>
   </div>
 
+  <div class="group" id="jobEx" style="margin-top:20px"><div class="banner"><span class="ex">Beispiel</span><span><b>Das ist eine Beispiel-Kalkulation.</b>Alle Werte sind ausgedacht. Tippe oben rechts auf „Neu“ oder wähle eine Slicer-Datei.</span></div></div>
   <div class="gh">Slicer-Datei</div>
   <div class="group">
    <label class="filebtn" id="drop">
@@ -303,6 +309,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 
 <!-- ============ FILAMENTE ============ -->
 <div id="v-fil" hidden>
+ <div class="group" id="filEx" style="margin-top:20px"></div>
  <div class="gh" id="filSum">Deine Spulen</div>
  <div class="group" id="filList"></div>
  <div class="gf">Antippen zum Bearbeiten. Nach einem Druck beim Ergebnis auf „Filament abbuchen“ tippen, dann stimmt die Restmenge.</div>
@@ -310,6 +317,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 
 <!-- ============ DRUCKER ============ -->
 <div id="v-prn" hidden>
+ <div class="group" id="prnEx" style="margin-top:20px"></div>
  <div class="gh">Deine Drucker</div>
  <div class="group" id="prnList"></div>
  <div class="gf">Der Stromverbrauch ist ein Durchschnitt über den ganzen Druck. Genauer misst du ihn mit einem Steckdosen-Messgerät.</div>
@@ -323,24 +331,28 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
  <div class="gh">Strom</div>
  <div class="group">
   <label class="row"><span class="l">Dein Strompreis<small>„Arbeitspreis“ auf der Stromrechnung</small></span><span class="v"><input data-kwh="1" inputmode="decimal" placeholder="35"><span>ct/kWh</span></span></label>
-  <label class="row"><span class="l">Aufheizen vor dem Druck</span><span class="v"><input id="s-preheat" data-s="preheat" inputmode="decimal"><span>Min</span></span></label>
-  <label class="row"><span class="l">Filament-Trockner</span><span class="v"><input id="s-dryerW" data-s="dryerW" inputmode="decimal"><span>Watt</span></span></label>
+  <label class="row"><span class="l">Aufheizen<small>vor jedem Druck</small></span><span class="v"><input id="s-preheat" data-s="preheat" inputmode="decimal"><span>Min</span></span></label>
+  <label class="row"><span class="l">Trockner<small>Verbrauch beim Filament-Trocknen</small></span><span class="v"><input id="s-dryerW" data-s="dryerW" inputmode="decimal"><span>Watt</span></span></label>
  </div>
+
+ <div class="gf">Grau und schräg = Beispielwert. Tippe drauf und trag deinen eigenen Wert ein.</div>
 
  <div class="gh">Startwerte</div>
  <div class="group">
   <label class="row"><span class="l">Stundenlohn</span><span class="v"><input id="s-rate" data-s="rate" inputmode="decimal"><span>€/h</span></span></label>
-  <label class="row"><span class="l">Arbeit bei „Schnell“<small>Vorbereiten + Nacharbeit</small></span><span class="v"><input id="s-qwork" data-s="qwork" inputmode="decimal"><span>Min</span></span></label>
+  <label class="row"><span class="l">Arbeitszeit<small>bei „Schnell“: Vorbereiten + Nacharbeit</small></span><span class="v"><input id="s-qwork" data-s="qwork" inputmode="decimal"><span>Min</span></span></label>
   <label class="row"><span class="l">Ausschuss</span><span class="v"><input id="s-waste" data-s="waste" inputmode="decimal"><span>%</span></span></label>
   <label class="row"><span class="l">Fehldruck-Risiko</span><span class="v"><input id="s-fail" data-s="fail" inputmode="decimal"><span>%</span></span></label>
  </div>
 
+ <div class="gf">Gilt für neue Kalkulationen. Graue Werte sind Beispiele, bis du eigene einträgst.</div>
+
  <div class="gh">WhatsApp-Nachricht</div>
  <div class="group">
-  <label class="row"><span class="l">Schlusssatz</span><span class="v wide"><input id="s-msgEnd" data-st="msgEnd" placeholder="z. B. Sag Bescheid, ob's passt!" style="text-align:right"></span></label>
+  <label class="row" style="display:block;padding-top:10px"><span style="display:block;font-size:13px;color:var(--sec)">Schlusssatz</span><input id="s-msgEnd" data-st="msgEnd" placeholder="z. B. Sag Bescheid, ob's passt!" style="text-align:left;padding:4px 0 10px;min-height:0"></label>
   <label class="row"><span class="l">Mit Emojis</span><input type="checkbox" class="switch" id="s-emoji"></label>
  </div>
- <div class="gf">Leer lassen, wenn du keinen Schlusssatz willst.</div>
+ <div class="gf">Der Satz ist ein Vorschlag. Ändere ihn oder lass das Feld leer, wenn du keinen Schlusssatz willst.</div>
 
  <div class="gh">Wo sind meine Daten?</div>
  <div class="group">
@@ -520,7 +532,14 @@ const DEF={
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 const merge=o=>{const d=clone(DEF);return {settings:{...d.settings,...o.settings},filaments:o.filaments,printers:o.printers||[],job:{...d.job,...o.job},quick:{...d.quick,...o.quick},history:o.history||[],ui:{...d.ui,...o.ui}}};
-S=(S&&Array.isArray(S.filaments))?merge(S):clone(DEF);
+S=(S&&Array.isArray(S.filaments))?merge(S):(()=>{const d=clone(DEF);['kwh','preheat','dryerW','rate','qwork','waste','fail'].forEach(k=>d.settings[k]=null);d.filaments.forEach(f=>f.ex=true);d.printers.forEach(p=>p.ex=true);d.job.ex=true;d.ui.v2=true;return d})();
+const ST=()=>{const o={...DEF.settings};for(const k in S.settings){const v=S.settings[k];if(v!==null&&v!==undefined&&v!=='')o[k]=v}return o};
+const isEx=k=>{const v=S.settings[k];return v===null||v===undefined||v===''};
+/* Umstellung: alte Standardwerte gelten als Beispiel, bis man eigene einträgt */
+if(!S.ui.v2){const d=DEF.settings;['kwh','preheat','dryerW','rate','qwork','waste','fail'].forEach(k=>{if(num(S.settings[k])===num(d[k]))S.settings[k]=null});
+ S.filaments.forEach(f=>{const e=DEF.filaments.find(x=>x.id===f.id&&x.name===f.name&&x.price===f.price);if(e)f.ex=true});
+ S.printers.forEach(p=>{const e=DEF.printers.find(x=>x.id===p.id&&x.name===p.name&&x.w===p.w);if(e)p.ex=true});
+ if(S.job.name===DEF.job.name)S.job.ex=true;S.ui.v2=true}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
@@ -544,8 +563,8 @@ $('#hAction').addEventListener('click',e=>{const b=e.currentTarget;
  if(view==='fil')openF(null);
  else if(view==='prn')openP(null);
  else if(view==='calc'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Wirklich neu?';b.style.color='var(--red)';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='Neu';b.style.color=''}},3000);return}
-  delete b.dataset.armed;b.textContent='Neu';b.style.color='';const st=S.settings,j=S.job;
-  S.job={...clone(DEF.job),name:'',printer:j.printer,h:'',m:'',qty:'1',mats:[{fid:S.filaments[0]?.id||'_m:PLA',g:''}],extras:[],pack:'',ship:'',prep:'',post:'',dry:'',waste:de(st.waste),fail:de(st.fail),rate:de(st.rate),mode:j.mode,margin:j.margin,round:j.round,feePct:j.feePct,feeFix:j.feeFix};
+  delete b.dataset.armed;b.textContent='Neu';b.style.color='';const st=ST(),j=S.job;
+  S.job={...clone(DEF.job),ex:false,name:'',printer:j.printer,h:'',m:'',qty:'1',mats:[{fid:S.filaments[0]?.id||'_m:PLA',g:''}],extras:[],pack:'',ship:'',prep:'',post:'',dry:'',waste:de(st.waste),fail:de(st.fail),rate:de(st.rate),mode:j.mode,margin:j.margin,round:j.round,feePct:j.feePct,feeFix:j.feeFix};
   $('#fileNote').hidden=true;save();fillJob();update();toast('Neue Kalkulation')}});
 
 /* ---------- Rechnung (für Schnell und Genau) ---------- */
@@ -553,7 +572,7 @@ const matF=m=>{const v=MATS[m]||MATS.PLA;return {id:'_m:'+m,name:m,mat:m,price:v
 const filOf=id=>S.filaments.find(x=>x.id===id)||(String(id).startsWith('_m:')?matF(String(id).slice(3)):(!S.filaments.length?matF('PLA'):null));
 const pfOf=f=>f?.pf!=null&&f.pf!==''?num(f.pf):(MATS[f?.mat]||[0,0])[1];
 const wfOf=f=>f?.wf!=null&&f.wf!==''?(num(f.wf)||1):(MATS[f?.mat]||[0,0,1])[2];
-function calc(j){const st=S.settings;
+function calc(j){const st=ST();
  const pr=S.printers.find(p=>p.id===j.printer)||S.printers[0]||{name:'kein Drucker',w:0,price:0,life:1,maint:0};
  const hours=Math.max(0,num(j.h)+num(j.m)/60);
  let matRaw=0,grams=0,pf=0,wf=1,pfName='',wfName='';const mdet=[],low=[];
@@ -580,20 +599,20 @@ function calc(j){const st=S.settings;
 }
 
 /* ---------- Schnell ---------- */
-function quickJob(margin){const q=S.quick,st=S.settings,h=hrs(q.h);
+function quickJob(margin){const q=S.quick,st=ST(),h=hrs(q.h);
  return {...clone(DEF.job),name:'',printer:S.job.printer,h:String(Math.floor(h)),m:String((h-Math.floor(h))*60),qty:q.qty,mats:[{fid:q.fid,g:q.g}],extras:[],pack:'0',ship:'0',dry:'0',prep:String(st.qwork),post:'0',rate:String(st.rate),waste:String(st.waste),fail:String(st.fail),margin:String(margin),round:'0.5',feePct:'0',feeFix:'0'}}
-function fillQuick(){const q=S.quick;const ps=$('#q-printer');ps.innerHTML=S.printers.length?S.printers.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''):'<option value="">Bitte Drucker anlegen</option>';if(!S.printers.find(p=>p.id===S.job.printer))S.job.printer=S.printers[0]?.id||'';ps.value=S.job.printer;
- $('#q-fid').innerHTML=(S.filaments.length?`<optgroup label="Deine Spulen">${S.filaments.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Material-Vorlagen (ca.-Preis)">${QMATS.map(m=>`<option value="_m:${esc(m)}">${esc(m)} · ca. ${MATS[m][3]} €/kg${MATS[m][1]?` · +${MATS[m][1]} % Strom`:''}</option>`).join('')}</optgroup>`;
+function fillQuick(){const q=S.quick;const ps=$('#q-printer');ps.innerHTML=S.printers.length?S.printers.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.ex?' (Beispiel)':''}</option>`).join(''):'<option value="">Bitte Drucker anlegen</option>';if(!S.printers.find(p=>p.id===S.job.printer))S.job.printer=S.printers[0]?.id||'';ps.value=S.job.printer;
+ $('#q-fid').innerHTML=(S.filaments.length?`<optgroup label="Deine Spulen">${S.filaments.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}${f.ex?' (Beispiel)':''}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Material-Vorlagen (ca.-Preis)">${QMATS.map(m=>`<option value="_m:${esc(m)}">${esc(m)} · ca. ${MATS[m][3]} €/kg${MATS[m][1]?` · +${MATS[m][1]} % Strom`:''}</option>`).join('')}</optgroup>`;
  if(!filOf(q.fid))q.fid=S.filaments[0]?.id||'_m:PLA';
  $('#q-fid').value=q.fid;['g','h','qty'].forEach(k=>{const el=$('#q-'+k);if(document.activeElement!==el)el.value=q[k]});markSize()}
 function markSize(){const q=S.quick;$$('#qSizes button').forEach(b=>b.setAttribute('aria-pressed',num(b.dataset.g)===num(q.g)&&num(b.dataset.h)===hrs(q.h)))}
 let qLast;
 function updQuick(){const modes=[['selbst','Selbstkosten','was es dich kostet',0],['freund','Freunde','+15 % für Strom & Mühe',15],['normal','Verkauf','+40 % für Fremde',40]];
- const res=modes.map(m=>({m,r:calc(quickJob(m[3]))}));qLast=res;const st=S.settings,pr=res[0].r.pr,qty=res[0].r.qty;
+ const res=modes.map(m=>({m,r:calc(quickJob(m[3]))}));qLast=res;const st=ST(),pr=res[0].r.pr,qty=res[0].r.qty;
  const has=num(S.quick.g)>0;
  $('#qres').innerHTML=`<div class="gh">Preis</div>
   <div class="qp">${res.map(({m,r})=>`<div class="qcard${m[0]==='freund'?' hi':''}"><span class="l"><b>${m[1]}</b><span>${m[2]}</span></span><span class="p round"><b>${has?eur.format(r.total):'–'}</b>${qty>1&&has?`<span>${eur.format(r.total/qty)} pro Stück</span>`:''}</span></div>`).join('')}</div>
-  <div class="gf">Rechnet mit: ${esc(pr.name)}, Strom ${n1.format(num(st.kwh)*100)} ct/kWh${res[0].r.pf?` (+${n1.format(res[0].r.pf)} % für ${esc(res[0].r.pfName)})`:''}, ${n1.format(num(st.qwork))} Min Arbeit à ${eur.format(num(st.rate))}/Std, ${n1.format(num(st.waste))} % Ausschuss, ${n1.format(num(st.fail))} % Fehldruck-Risiko, aufgerundet auf 0,50 €. Ändern unter „Mehr“.</div>
+  <div class="gf">Rechnet mit: ${esc(pr.name)}${pr.ex?' (Beispiel)':''}, Strom ${n1.format(num(st.kwh)*100)} ct/kWh${isEx('kwh')?' (Beispiel)':''}${res[0].r.pf?` (+${n1.format(res[0].r.pf)} % für ${esc(res[0].r.pfName)})`:''}, ${n1.format(num(st.qwork))} Min Arbeit à ${eur.format(num(st.rate))}/Std${isEx('rate')?' (Beispiel)':''}, ${n1.format(num(st.waste))} % Ausschuss, ${n1.format(num(st.fail))} % Fehldruck-Risiko, aufgerundet auf 0,50 €. Ändern unter „Mehr“.</div>
   <div class="btns"><button class="btn pri" type="button" id="qShare">Freundschaftspreis teilen</button><button class="btn" type="button" id="qMore">Genauer rechnen</button></div>`;
  const f=res[1].r;$('#pillP').textContent=has?eur.format(f.total):'–';$('#pillS').textContent='Freunde-Preis';markSize()}
 $('#v-quick').addEventListener('input',e=>{const k=e.target.dataset.q;if(!k)return;S.quick[k]=e.target.value;save();updQuick()});
@@ -602,18 +621,18 @@ $('#v-quick').addEventListener('click',e=>{const t=e.target.closest('button');if
  if(t.dataset.g){q.g=t.dataset.g;q.h=de(t.dataset.h);fillQuick()}
  else if(t.dataset.qstep){q.qty=String(Math.max(1,(Math.round(num(q.qty))||1)+(+t.dataset.qstep)));$('#q-qty').value=q.qty}
  else if(t.id==='qShare'){const r=qLast[1].r,qq=S.quick;const f=filOf(qq.fid);shareOrCopy(msg({title:'3D-Druck',qty:r.qty,hours:r.hours,mats:f&&num(qq.g)?[`${f.name} (ca. ${n1.format(num(qq.g))} g)`]:[],extras:'',total:r.total,ship:0,est:true}));return}
- else if(t.id==='qMore'){const j=quickJob(15);S.job={...j,name:'',h:String(Math.floor(hrs(q.h))),m:String(Math.round((hrs(q.h)%1)*60)),mats:[{fid:q.fid,g:q.g}],mode:'freund',prep:de(S.settings.qwork),post:'0',rate:de(S.settings.rate)};save();show('calc');toast('Übernommen. Jetzt Details ergänzen.');return}
+ else if(t.id==='qMore'){const j=quickJob(15);S.job={...j,ex:false,name:'',h:String(Math.floor(hrs(q.h))),m:String(Math.round((hrs(q.h)%1)*60)),mats:[{fid:q.fid,g:q.g}],mode:'freund',prep:de(ST().qwork),post:'0',rate:de(ST().rate)};save();show('calc');toast('Übernommen. Jetzt Details ergänzen.');return}
  else return;save();updQuick()});
 
 /* ---------- Genau: Formular ---------- */
 const JK=['name','h','m','qty','waste','dry','prep','post','rate','pack','ship','margin','fail','feePct','feeFix'];
-function fillPrinterSel(){const sel=$('#j-printer');sel.innerHTML=S.printers.length?S.printers.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''):'<option value="">Bitte Drucker anlegen</option>';
+function fillPrinterSel(){const sel=$('#j-printer');sel.innerHTML=S.printers.length?S.printers.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.ex?' (Beispiel)':''}</option>`).join(''):'<option value="">Bitte Drucker anlegen</option>';
  if(!S.printers.find(p=>p.id===S.job.printer))S.job.printer=S.printers[0]?.id||'';sel.value=S.job.printer}
 function fillJob(){fillPrinterSel();JK.forEach(k=>{const el=$('#j-'+k);if(el&&document.activeElement!==el)el.value=S.job[k]??''});
  if(![...$('#j-round').options].some(o=>o.value===String(S.job.round)))S.job.round='0';$('#j-round').value=String(S.job.round);
  $$('#modes button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.mode===S.job.mode));
- $('#advT').checked=!!S.ui.adv;$('#adv').hidden=!S.ui.adv;$('#introBox').hidden=!S.ui.intro;renderMats();renderExtras()}
-function filOptions(sel){return (S.filaments.length?`<optgroup label="Deine Spulen">${S.filaments.map(f=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(f.name)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Material-Vorlagen (ca.-Preis)">${Object.keys(MATS).filter(m=>m!=='Andere').map(m=>`<option value="_m:${esc(m)}"${'_m:'+m===sel?' selected':''}>${esc(m)} · ca. ${MATS[m][3]} €/kg</option>`).join('')}</optgroup>`}
+ $('#jobEx').hidden=!S.job.ex;$('#advT').checked=!!S.ui.adv;$('#adv').hidden=!S.ui.adv;$('#introBox').hidden=!S.ui.intro;renderMats();renderExtras()}
+function filOptions(sel){return (S.filaments.length?`<optgroup label="Deine Spulen">${S.filaments.map(f=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(f.name)}${f.ex?' (Beispiel)':''}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Material-Vorlagen (ca.-Preis)">${Object.keys(MATS).filter(m=>m!=='Andere').map(m=>`<option value="_m:${esc(m)}"${'_m:'+m===sel?' selected':''}>${esc(m)} · ca. ${MATS[m][3]} €/kg</option>`).join('')}</optgroup>`}
 function renderMats(){const j=S.job;if(!j.mats.length)j.mats.push({fid:S.filaments[0]?.id||'_m:PLA',g:''});
  $('#mats').innerHTML=j.mats.map((m,i)=>{const f=filOf(m.fid);return `
   <div class="row"><span class="dot sm" style="background:${safeColor(f?.color)}"></span><span class="v wide" style="flex:1"><select class="left" data-mi="${i}" data-mf="fid" aria-label="Filament ${i+1}">${filOptions(m.fid)}</select></span>
@@ -646,7 +665,7 @@ calcV.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!ca
 const SEG=[['mat','Material','var(--blue)'],['energy','Strom','var(--orange)'],['machine','Drucker-Verschleiß','var(--purple)'],['risk','Fehldruck-Risiko','var(--red)'],
  ['labor','Deine Arbeit','var(--teal)'],['extras','Extras & Verpackung','var(--pink)'],['markup','Aufschlag','var(--green)'],['ship','Versand','var(--gray)'],['fees','Zahlungsgebühr','var(--gray)'],['rnd','Aufgerundet','var(--ter)']];
 let last;
-function update(){const j=S.job,r=calc(j),st=S.settings;last=r;
+function update(){const j=S.job,r=calc(j),st=ST();last=r;
  const det={
   mat:(r.mdet.join('<br>')||'Noch keine Gramm eingetragen')+(r.waste?`<br>+ ${n1.format(num(j.waste))} % Ausschuss`:''),
   energy:`${n2.format(r.kwh)} kWh à ${n1.format(num(st.kwh)*100)} ct${r.pf?` · +${n1.format(r.pf)} % für ${esc(r.pfName)}`:''}${r.kwhD?' · inkl. Trocknen':''}`,
@@ -689,7 +708,7 @@ function update(){const j=S.job,r=calc(j),st=S.settings;last=r;
 }
 const E=(e,t)=>S.settings.emoji?e+' '+t:t;
 function bubble(txt){const h=esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g,'$1<i>$2</i>');const d=new Date();return `<div class="bubble">${h}<span class="ts">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} <i>✓✓</i></span></div>`}
-function msg({title,qty,hours,mats,extras,total,ship,est}){const st=S.settings,L=[];
+function msg({title,qty,hours,mats,extras,total,ship,est}){const st=ST(),L=[];
  L.push(E('🖨️',`*${title}*`));L.push('');
  L.push(E('📦',`Menge: ${qty} Stück`));
  if(hours)L.push(E('⏱️',`Druckzeit: ca. ${fmtH(hours)}`));
@@ -768,7 +787,7 @@ async function handleFile(file){const note=$('#fileNote');note.hidden=false;note
   const j=S.job;
   if(r.secs){let H=Math.floor(r.secs/3600),M=Math.round(r.secs%3600/60);if(M===60){H++;M=0}j.h=String(H);j.m=String(M)}
   if(r.items.length){j.mats=r.items.map(it=>{const f=matchFil(it);let g=it.g;const d=num(f?.dens)||1.24,dia=num(f?.dia)||1.75;if(!g&&it.vol)g=it.vol*d/1000;if(!g&&it.mm)g=it.mm*Math.PI*(dia/2)**2*d/1000;return {fid:f?f.id:'',g:de(Math.round(g*100)/100)}})}
-  j.name=file.name.replace(/\.(gcode\.3mf|gcode|gco|g|bgcode|3mf)$/i,'').replace(/_+/g,' ').slice(0,60);
+  j.ex=false;j.name=file.name.replace(/\.(gcode\.3mf|gcode|gco|g|bgcode|3mf)$/i,'').replace(/_+/g,' ').slice(0,60);
   save();fillJob();update();
   const gsum=j.mats.reduce((a,m)=>a+num(m.g),0);
   note.className='row note ok';
@@ -812,17 +831,20 @@ function openF(f){editF=f?f.id:null;$('#ffTitle').textContent=f?'Filament':'Neue
  $('#f-dens').value=de(f?.dens||DENS[$('#f-mat').value]||1.24);$('#f-dia').value=de(f?.dia||1.75);$('#f-pf').value=de(f?pfOf(f):(MATS[$('#f-mat').value]||MATS.PLA)[1]);$('#f-wf').value=de(f?wfOf(f):(MATS[$('#f-mat').value]||MATS.PLA)[2]);$('#f-q').value='';$('#fPresetBox').hidden=!!f;renderFList();$('#fDanger').hidden=!f;markSw();perKg();openSheet($('#fSheet'))}
 $('#ff').addEventListener('submit',e=>{e.preventDefault();if(!$('#f-name').value.trim()&&!num($('#f-price').value)){toast('Bitte Name und Preis eintragen');return}
  const w=num($('#f-weight').value)||1000,restIn=$('#f-rest').value.trim();
- const o={id:editF||uid(),name:$('#f-name').value.trim()||$('#f-mat').value,brand:$('#f-brand').value.trim(),mat:$('#f-mat').value,color:$('#f-color').value,price:num($('#f-price').value),weight:w,rest:restIn===''?w:num(restIn),dens:num($('#f-dens').value)||1.24,dia:num($('#f-dia').value)||1.75,pf:num($('#f-pf').value),wf:num($('#f-wf').value)||1};
+ const o={id:editF||uid(),name:$('#f-name').value.trim()||$('#f-mat').value,brand:$('#f-brand').value.trim(),mat:$('#f-mat').value,color:$('#f-color').value,price:num($('#f-price').value),weight:w,rest:restIn===''?w:num(restIn),ex:false,dens:num($('#f-dens').value)||1.24,dia:num($('#f-dia').value)||1.75,pf:num($('#f-pf').value),wf:num($('#f-wf').value)||1};
  const i=S.filaments.findIndex(f=>f.id===o.id);if(i>=0)S.filaments[i]=o;else S.filaments.push(o);
  if(S.job.mats.length===1&&!S.job.mats[0].fid)S.job.mats[0].fid=o.id;
  save();closeSheet($('#fSheet'));renderFils();toast('Filament gesichert')});
 $('#f-full').addEventListener('click',()=>{const f=S.filaments.find(x=>x.id===editF);if(!f)return;$('#f-rest').value=de(f.weight);toast('Auf voll gesetzt. Jetzt „Sichern“ tippen.')});
 $('#f-del').addEventListener('click',e=>arm(e.target,'Wirklich löschen?',()=>{S.filaments=S.filaments.filter(x=>x.id!==editF);save();closeSheet($('#fSheet'));renderFils();toast('Gelöscht')}));
-function renderFils(){const val=S.filaments.reduce((a,f)=>a+num(f.rest)/(num(f.weight)||1000)*num(f.price),0);
+function exBanner(el,list,what,clear){const n=list.filter(x=>x.ex).length;el.hidden=!n;if(!n)return;
+ el.innerHTML=`<div class="banner"><span class="ex">Beispiel</span><span><b>${n===1?what[0]+' ist':n+' '+what[1]+' sind'} nur zum Ausprobieren da.</b>Die Werte sind ca.-Angaben. Tippe drauf, um deine echten Werte einzutragen, oder lösch die Beispiele.<br><button type="button" data-clear="${clear}">Alle Beispiele löschen</button></span></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;arm(b,'Nochmal tippen zum Löschen',()=>{if(b.dataset.clear==='fil'){S.filaments=S.filaments.filter(f=>!f.ex);renderFils()}else{S.printers=S.printers.filter(p=>!p.ex);renderPrns()}save();toast('Beispiele gelöscht')})});
+function renderFils(){exBanner($('#filEx'),S.filaments,['Diese Spule','Spulen'],'fil');const val=S.filaments.reduce((a,f)=>a+num(f.rest)/(num(f.weight)||1000)*num(f.price),0);
  $('#filSum').textContent=S.filaments.length?`${S.filaments.length} Spule${S.filaments.length>1?'n':''} · Wert ca. ${eur.format(val)}`:'Deine Spulen';
  $('#filList').innerHTML=S.filaments.length?S.filaments.map(f=>{const w=num(f.weight)||1000,pct=Math.max(0,Math.min(100,num(f.rest)/w*100));return `
   <button class="row tap" type="button" data-fe="${esc(f.id)}" style="min-height:62px"><span class="dot" style="background:${safeColor(f.color)}"></span>
-   <span class="l">${esc(f.name)}<small>${esc(f.brand?f.brand+' · ':'')}${esc(f.mat)} · ${eur.format(num(f.price)/w*1000)}/kg</small></span>
+   <span class="l">${esc(f.name)}${f.ex?'<span class="ex">Beispiel</span>':''}<small>${esc(f.brand?f.brand+' · ':'')}${esc(f.mat)} · ${eur.format(num(f.price)/w*1000)}/kg</small></span>
    <span class="restv">${n1.format(num(f.rest))} g<div class="meter${pct<15?' low':pct<35?' mid':''}"><i style="width:${pct}%"></i></div></span>${CHEV}</button>`}).join('')
   :'<div class="empty"><b>Noch keine Spulen</b>Tippe oben rechts auf „Hinzufügen“.</div>'}
 $('#filList').addEventListener('click',e=>{const t=e.target.closest('[data-fe]');if(!t)return;const f=S.filaments.find(x=>x.id===t.dataset.fe);if(f)openF(f)});
@@ -840,17 +862,17 @@ $('#p-qx').addEventListener('click',()=>{$('#p-q').value='';renderPList();$('#p-
 $('#p-list').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(!b)return;const p=PRESETS[+b.dataset.pi];pPick=+b.dataset.pi;
  $('#p-name').value=p[0]==='Eigenbau'?'':`${p[0]} ${p[1]}`.replace(/ Combo.*$/,m=>m);$('#p-w').value=p[2];$('#p-price').value=p[3];perH();renderPList();
  $('#p-name').closest('.group').scrollIntoView({behavior:'smooth',block:'center'});toast(`${p[1]} übernommen`)});
-const perH=()=>{const h=num($('#p-price').value)/Math.max(1,num($('#p-life').value)||5000)+num($('#p-maint').value),s=num($('#p-w').value)/1000*num(S.settings.kwh);$('#pPerH').textContent=num($('#p-w').value)||num($('#p-price').value)?`Pro Druckstunde: ${eur.format(h)} Verschleiß + ${eur.format(s)} Strom = ${eur.format(h+s)}`:''};
+const perH=()=>{const h=num($('#p-price').value)/Math.max(1,num($('#p-life').value)||5000)+num($('#p-maint').value),s=num($('#p-w').value)/1000*num(ST().kwh);$('#pPerH').textContent=num($('#p-w').value)||num($('#p-price').value)?`Pro Druckstunde: ${eur.format(h)} Verschleiß + ${eur.format(s)} Strom = ${eur.format(h+s)}`:''};
 ['#p-w','#p-price','#p-life','#p-maint'].forEach(s=>$(s).addEventListener('input',perH));
 function openP(p){editP=p?p.id:null;pPick=-1;$('#pfTitle').textContent=p?'Drucker':'Neuer Drucker';$('#p-q').value='';
  $('#p-name').value=p?.name||'';$('#p-w').value=p?de(p.w):'';$('#p-price').value=p?de(p.price):'';$('#p-life').value=p?de(p.life):'5000';$('#p-maint').value=de(p?.maint??0.05);$('#pDanger').hidden=!p;perH();renderPList();openSheet($('#pSheet'));if(!p&&matchMedia('(pointer:fine)').matches)$('#p-q').focus()}
 $('#pf').addEventListener('submit',e=>{e.preventDefault();if(!$('#p-name').value.trim()&&!num($('#p-w').value)){toast('Bitte ein Modell auswählen oder Werte eintragen');return}
- const o={id:editP||uid(),name:$('#p-name').value.trim()||'Drucker',w:num($('#p-w').value),price:num($('#p-price').value),life:num($('#p-life').value)||5000,maint:num($('#p-maint').value)};
+ const o={id:editP||uid(),ex:false,name:$('#p-name').value.trim()||'Drucker',w:num($('#p-w').value),price:num($('#p-price').value),life:num($('#p-life').value)||5000,maint:num($('#p-maint').value)};
  const i=S.printers.findIndex(p=>p.id===o.id);if(i>=0)S.printers[i]=o;else S.printers.push(o);if(!S.printers.find(p=>p.id===S.job.printer))S.job.printer=o.id;
  save();closeSheet($('#pSheet'));renderPrns();toast('Drucker gesichert')});
 $('#p-del').addEventListener('click',e=>arm(e.target,'Wirklich löschen?',()=>{S.printers=S.printers.filter(x=>x.id!==editP);save();closeSheet($('#pSheet'));renderPrns();toast('Gelöscht')}));
-function renderPrns(){$('#prnList').innerHTML=S.printers.length?S.printers.map(p=>{const ph=num(p.price)/Math.max(1,num(p.life))+num(p.maint)+num(p.w)/1000*num(S.settings.kwh);return `
-  <button class="row tap" type="button" data-pe="${esc(p.id)}" style="min-height:62px"><span class="l">${esc(p.name)}<small>${n1.format(num(p.w))} W · ${eur.format(num(p.price))} · ${eur.format(ph)} pro Std (bei PLA)</small></span>${CHEV}</button>`}).join('')
+function renderPrns(){exBanner($('#prnEx'),S.printers,['Dieser Drucker','Drucker'],'prn');$('#prnList').innerHTML=S.printers.length?S.printers.map(p=>{const ph=num(p.price)/Math.max(1,num(p.life))+num(p.maint)+num(p.w)/1000*num(ST().kwh);return `
+  <button class="row tap" type="button" data-pe="${esc(p.id)}" style="min-height:62px"><span class="l">${esc(p.name)}${p.ex?'<span class="ex">Beispiel</span>':''}<small>${n1.format(num(p.w))} W · ${eur.format(num(p.price))} · ${eur.format(ph)} pro Std (bei PLA)</small></span>${CHEV}</button>`}).join('')
   :'<div class="empty"><b>Noch kein Drucker</b>Tippe oben rechts auf „Hinzufügen“ und such dein Modell.</div>'}
 $('#prnList').addEventListener('click',e=>{const t=e.target.closest('[data-pe]');if(!t)return;const p=S.printers.find(x=>x.id===t.dataset.pe);if(p)openP(p)});
 
@@ -860,11 +882,11 @@ function renderHist(){$('#histList').innerHTML=S.history.length?S.history.map(h=
   <button type="button" class="minus" data-hd="${esc(h.id)}" aria-label="Löschen">⊖</button></div>`).join('')
   :'<div class="empty"><b>Noch nichts gespeichert</b>Bei „Genau“ unter dem Ergebnis auf „Speichern“ tippen.</div>'}
 $('#histList').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const id=t.dataset.hl||t.dataset.hd;const h=S.history.find(x=>x.id===id);if(!h)return;
- if(t.dataset.hl){S.job={...clone(DEF.job),...clone(h.job)};save();show('calc');toast('Geöffnet')}
+ if(t.dataset.hl){S.job={...clone(DEF.job),...clone(h.job),ex:false};save();show('calc');toast('Geöffnet')}
  if(t.dataset.hd){if(!t.dataset.armed){t.dataset.armed='1';t.textContent='Löschen?';t.style.fontSize='15px';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='⊖';t.style.fontSize=''}},3000);return}
   S.history=S.history.filter(x=>x.id!==id);save();renderHist()}});
-function fillSettings(){$('#s-msgEnd').value=S.settings.msgEnd||'';$('#s-emoji').checked=!!S.settings.emoji;$$('[data-s]').forEach(el=>{if(document.activeElement!==el)el.value=de(S.settings[el.dataset.s])});try{$('#bkDl').href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}))}catch(e){}}
-$('#v-more').addEventListener('input',e=>{const k=e.target.dataset.s;if(!k)return;S.settings[k]=num(e.target.value);save()});
+function fillSettings(){$('#s-msgEnd').value=S.settings.msgEnd||'';$('#s-emoji').checked=!!S.settings.emoji;$$('[data-s]').forEach(el=>{const k=el.dataset.s;el.placeholder='Bsp. '+de(DEF.settings[k]);if(document.activeElement!==el)el.value=isEx(k)?'':de(S.settings[k])});try{$('#bkDl').href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}))}catch(e){}}
+$('#v-more').addEventListener('input',e=>{const k=e.target.dataset.s;if(!k)return;S.settings[k]=e.target.value.trim()===''?null:num(e.target.value);save()});
 $('#bkCopy').addEventListener('click',async()=>{const txt=JSON.stringify(S);if(!await copyText(txt,'Backup kopiert. Zum Beispiel in Notizen einfügen.'))$('#bkText').value=txt});
 function loadBackup(txt){try{const o=JSON.parse(txt);if(!o||!Array.isArray(o.filaments))throw 0;S=merge(o);save();fillSettings();renderHist();toast('Backup geladen')}catch(e){toast('Das ist kein gültiges Backup')}}
 $('#bkLoad').addEventListener('click',()=>loadBackup($('#bkText').value));
@@ -873,9 +895,9 @@ $('#introAgain').addEventListener('click',()=>{S.ui.intro=true;save();show('calc
 $('#reset').addEventListener('click',e=>arm(e.target,'Nochmal tippen: wirklich ALLES löschen?',()=>{S={settings:clone(DEF.settings),filaments:[],printers:[],job:{...clone(DEF.job),name:'',printer:'',h:'',m:'',qty:'1',mats:[],extras:[],pack:'',ship:'',prep:'',post:''},quick:{g:'',h:'',fid:'_m:PLA',qty:'1'},history:[],ui:{intro:true,adv:false}};save();fillSettings();renderHist();toast('Alles gelöscht')}));
 
 /* ---------- Strompreis in ct (überall gleich) ---------- */
-function fillKwh(){$$('[data-kwh]').forEach(el=>{if(document.activeElement!==el)el.value=de(Math.round(num(S.settings.kwh)*1000)/10)})}
+function fillKwh(){$$('[data-kwh]').forEach(el=>{el.placeholder='Bsp. 35';if(document.activeElement!==el)el.value=isEx('kwh')?'':de(Math.round(num(S.settings.kwh)*1000)/10)})}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
- if(t.dataset.kwh){let v=num(t.value);if(v>0&&v<2)v=v*100;S.settings.kwh=v/100;save();fillKwh();if(view==='quick')updQuick();if(view==='calc')update()}
+ if(t.dataset.kwh){let v=num(t.value);if(v>0&&v<2)v=v*100;S.settings.kwh=t.value.trim()===''?null:v/100;save();fillKwh();if(view==='quick')updQuick();if(view==='calc')update()}
  if(t.dataset.jp){S.job.printer=t.value;save();updQuick()}
  if(t.dataset.st){S.settings[t.dataset.st]=t.value;save()}
  if(t.id==='s-emoji'){S.settings.emoji=t.checked;save()}});
