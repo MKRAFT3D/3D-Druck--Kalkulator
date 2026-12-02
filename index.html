@@ -527,7 +527,7 @@ details.gd summary:active{background:var(--fill)}
     <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span><b>Schnell</b>Grobe Preisfrage in Sekunden beantworten.</span></div>
     <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Slicer-Datei laden und exakt rechnen.</span></div>
     <div class="feat"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Filamente</b>Deine Spulen mit Preis und Restmenge.</span></div>
-    <div class="feat"><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span><b>Drucker</b>Dein Drucker aus fast 100 Modellen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span><b>Drucker</b>Dein Drucker aus über 130 Modellen.</span></div>
     <div class="feat"><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span><b>Mehr</b>Strompreis, Startwerte, gespeicherte Preise, Backup, Anleitung.</span></div>
    </div>
    <div class="gh" style="text-align:left">Deine ersten Schritte</div>
@@ -613,7 +613,7 @@ details.gd summary:active{background:var(--fill)}
 <li><span>Oben rechts auf <span class="kbd">Sichern</span> tippen.</span></li>
 </ol>
 <div class="tip"><b>Mehr Strom</b> und <b>Düsen-Verschleiß</b> werden je nach Material automatisch gesetzt. ABS, ASA, PA und PC brauchen mehr Hitze, Carbon- und Glasfaser-Filamente schleifen die Düse ab.</div>
-<p>Antippen öffnet eine Spule zum Bearbeiten. Unten im Fenster: <b>Neue Spule: wieder voll</b> oder <b>Löschen</b>.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span class="l">Drucker anlegen<small>Fast 100 Modelle zur Auswahl</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p>Antippen öffnet eine Spule zum Bearbeiten. Unten im Fenster: <b>Neue Spule: wieder voll</b> oder <b>Löschen</b>.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span class="l">Drucker anlegen<small>Über 130 Modelle zur Auswahl</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
 <ol class="steps">
 <li><span>Unten auf <span class="kbd">Drucker</span> tippen und oben rechts auf <span class="kbd">Hinzufügen</span>.</span></li>
 <li><span>Dein Modell in die <b>Suche</b> tippen, z. B. „P1S“, „Ender“ oder „Prusa“, und antippen.</span></li>
@@ -710,22 +710,28 @@ const SWATCH=['#1b1b1b','#f4f4f0','#8e8e93','#c8102e','#ff7a00','#ffd200','#2ca0
 const PRESETS=[
  ['Bambu Lab','A1 mini',80,199],['Bambu Lab','A1 mini Combo (AMS lite)',85,299],['Bambu Lab','A1',95,329],['Bambu Lab','A1 Combo (AMS lite)',100,449],
  ['Bambu Lab','P1P',100,399],['Bambu Lab','P1S',110,599],['Bambu Lab','P1S Combo (AMS)',115,799],['Bambu Lab','P2S',120,699],['Bambu Lab','P2S Combo (AMS)',125,899],
- ['Bambu Lab','X1 Carbon',130,1199],['Bambu Lab','X1 Carbon Combo (AMS)',135,1449],['Bambu Lab','X1E',150,2499],['Bambu Lab','H2S',180,1499],['Bambu Lab','H2D',200,1999],
- ['Prusa','MK4S',80,1099],['Prusa','MK4',80,999],['Prusa','MK3S+',70,799],['Prusa','Mini+',60,459],['Prusa','Core One',100,1199],['Prusa','Core One + MMU3',105,1499],['Prusa','XL (1 Kopf)',200,1999],['Prusa','XL (5 Köpfe)',250,3499],
- ['Creality','Ender-3 V2',110,199],['Creality','Ender-3 V3 SE',100,189],['Creality','Ender-3 V3 KE',110,239],['Creality','Ender-3 V3',110,279],['Creality','Ender-3 V3 Plus',150,349],
- ['Creality','Ender-3 S1',120,249],['Creality','Ender-3 S1 Pro',120,299],['Creality','Ender-5 S1',130,399],['Creality','CR-10 SE',150,399],['Creality','Hi',110,349],['Creality','Hi Combo (CFS)',115,449],
- ['Creality','K1 SE',120,299],['Creality','K1',130,349],['Creality','K1C',130,399],['Creality','K1 Max',180,599],['Creality','K2 Plus',250,1199],['Creality','K2 Plus Combo (CFS)',260,1399],
- ['Elegoo','Neptune 3 Pro',100,169],['Elegoo','Neptune 4',100,199],['Elegoo','Neptune 4 Pro',120,269],['Elegoo','Neptune 4 Plus',150,329],['Elegoo','Neptune 4 Max',200,399],['Elegoo','Centauri Carbon',120,299],
- ['Anycubic','Kobra 2 Neo',90,179],['Anycubic','Kobra 2 Pro',100,229],['Anycubic','Kobra 2 Max',180,399],['Anycubic','Kobra 3',110,299],['Anycubic','Kobra 3 Combo (ACE)',115,399],['Anycubic','Kobra 3 Max',180,449],['Anycubic','Kobra S1',130,449],['Anycubic','Kobra S1 Combo (ACE)',135,549],
- ['Qidi','X-Smart 3',120,349],['Qidi','X-Plus 3',180,599],['Qidi','X-Max 3',200,699],['Qidi','Q1 Pro',150,449],['Qidi','Plus4',200,799],['Qidi','Q2',150,599],
- ['Sovol','SV06',90,229],['Sovol','SV06 Plus',120,299],['Sovol','SV06 ACE',100,299],['Sovol','SV07',100,249],['Sovol','SV08',180,499],['Sovol','SV08 Max',250,999],
- ['Flashforge','Adventurer 5M',100,299],['Flashforge','Adventurer 5M Pro',110,399],['Flashforge','AD5X',110,349],['Flashforge','Creator 4',250,3499],
- ['Snapmaker','U1',150,799],['Snapmaker','J1s',200,1499],['Snapmaker','Artisan',300,2499],
+ ['Bambu Lab','X1 Carbon',130,1199],['Bambu Lab','X1 Carbon Combo (AMS)',135,1449],['Bambu Lab','X1E',150,2499],
+ ['Bambu Lab','X2D',150,699],['Bambu Lab','X2D Combo (AMS 2 Pro)',155,949],
+ ['Bambu Lab','H2S',180,1499],['Bambu Lab','H2S Combo (AMS 2 Pro)',185,1749],['Bambu Lab','H2D',200,1999],['Bambu Lab','H2D Combo (AMS 2 Pro)',205,2249],['Bambu Lab','H2C',200,2199],['Bambu Lab','H2C Combo (AMS 2 Pro)',205,2449],
+ ['Prusa','MK4S',80,1099],['Prusa','MK4S + MMU3',85,1399],['Prusa','MK4',80,999],['Prusa','MK3.9',75,899],['Prusa','MK3S+',70,799],['Prusa','Mini+',60,459],
+ ['Prusa','Core One',100,1199],['Prusa','Core One + MMU3',105,1499],['Prusa','Core One L',150,1599],['Prusa','XL (1 Kopf)',200,1999],['Prusa','XL (2 Köpfe)',220,2499],['Prusa','XL (5 Köpfe)',250,3499],
+ ['Creality','Ender-3 V2',110,199],['Creality','Ender-3 V2 Neo',110,199],['Creality','Ender-3 V3 SE',100,189],['Creality','Ender-3 V3 KE',110,239],['Creality','Ender-3 V3',110,279],['Creality','Ender-3 V3 Plus',150,349],
+ ['Creality','Ender-3 S1',120,249],['Creality','Ender-3 S1 Pro',120,299],['Creality','Ender-3 S1 Plus',150,349],['Creality','Ender-5 S1',130,399],['Creality','Ender-5 Max',200,699],['Creality','CR-10 SE',150,399],['Creality','CR-M4',180,599],
+ ['Creality','Hi',110,349],['Creality','Hi Combo (CFS)',115,449],['Creality','SparkX i7',100,399],['Creality','SparkX i7 Combo (CFS)',105,499],
+ ['Creality','K1 SE',120,299],['Creality','K1',130,349],['Creality','K1C',130,399],['Creality','K1 Max',180,599],['Creality','K2',150,599],['Creality','K2 Combo (CFS)',155,749],['Creality','K2 Pro',200,899],['Creality','K2 Pro Combo (CFS)',205,1049],['Creality','K2 Plus',250,1199],['Creality','K2 Plus Combo (CFS)',260,1399],
+ ['Elegoo','Neptune 3 Pro',100,169],['Elegoo','Neptune 4',100,199],['Elegoo','Neptune 4 Pro',120,269],['Elegoo','Neptune 4 Plus',150,329],['Elegoo','Neptune 4 Max',200,399],
+ ['Elegoo','Centauri',110,249],['Elegoo','Centauri Carbon',120,299],['Elegoo','Centauri Carbon 2',120,349],['Elegoo','Centauri Carbon 2 Combo',125,449],['Elegoo','OrangeStorm Giga',400,1999],
+ ['Anycubic','Kobra 2 Neo',90,179],['Anycubic','Kobra 2 Pro',100,229],['Anycubic','Kobra 2 Plus',150,329],['Anycubic','Kobra 2 Max',180,399],['Anycubic','Kobra 3',110,299],['Anycubic','Kobra 3 V2',110,279],['Anycubic','Kobra 3 Combo (ACE)',115,399],['Anycubic','Kobra 3 Max',180,449],
+ ['Anycubic','Kobra S1',130,449],['Anycubic','Kobra S1 Combo (ACE)',135,549],['Anycubic','Kobra X',120,499],
+ ['Qidi','X-Smart 3',120,349],['Qidi','X-Plus 3',180,599],['Qidi','X-Max 3',200,699],['Qidi','Q1 Pro',150,449],['Qidi','Plus4',200,799],['Qidi','Q2',150,599],['Qidi','Max4',250,899],
+ ['Sovol','SV06',90,229],['Sovol','SV06 Plus',120,299],['Sovol','SV06 ACE',100,299],['Sovol','SV07',100,249],['Sovol','SV07 Plus',150,329],['Sovol','SV04 (IDEX)',150,399],['Sovol','SV08',180,499],['Sovol','SV08 Max',250,999],['Sovol','Zero',100,399],
+ ['Flashforge','Adventurer 3',60,299],['Flashforge','Adventurer 4',150,599],['Flashforge','Adventurer 5M',100,299],['Flashforge','Adventurer 5M Pro',110,399],['Flashforge','AD5X',110,349],['Flashforge','Creator 4',250,3499],['Flashforge','Guider 3 Ultra',300,2999],
+ ['Snapmaker','U1',150,799],['Snapmaker','J1s',200,1499],['Snapmaker','Artisan',300,2499],['Snapmaker','2.0 A350T',150,1499],
  ['Artillery','Sidewinder X4 Plus',150,349],['Artillery','Sidewinder X4 Pro',130,299],['Artillery','Genius Pro',120,229],
  ['AnkerMake','M5',120,499],['AnkerMake','M5C',100,349],
- ['Voron','0.2',60,600],['Voron','Trident 300',200,1100],['Voron','2.4 (300 mm)',220,1300],['Voron','2.4 (350 mm)',250,1500],['RatRig','V-Core 4',250,1500],
- ['Ultimaker','S3',150,4500],['Ultimaker','S5',200,6000],['Ultimaker','S7',200,7000],['Raise3D','Pro3',250,5000],['Raise3D','E2',200,3500],
- ['Kingroon','KP3S Pro',80,179],['Kingroon','KLP1',100,299],['Two Trees','SK1',120,329],['Tronxy','X5SA',150,299],['Geeetech','A10',100,159],['Mingda','Magician X2',110,229],
+ ['Voron','0.2',60,600],['Voron','Trident 250',180,1000],['Voron','Trident 300',200,1100],['Voron','2.4 (300 mm)',220,1300],['Voron','2.4 (350 mm)',250,1500],['RatRig','V-Core 4',250,1500],['RatRig','V-Minion',90,600],
+ ['Ultimaker','S3',150,4500],['Ultimaker','S5',200,6000],['Ultimaker','S7',200,7000],['Raise3D','Pro3',250,5000],['Raise3D','Pro3 Plus',300,6500],['Raise3D','E2',200,3500],
+ ['Kingroon','KP3S Pro',80,179],['Kingroon','KLP1',100,299],['Two Trees','SK1',120,329],['Tronxy','X5SA',150,299],['Geeetech','A10',100,159],['Mingda','Magician X2',110,229],['BIQU','Hurakan',110,299],['BIQU','B1',110,229],
  ['Dremel','3D45',70,1499],['Toybox','Toybox',30,399],['Eigenbau','Selbstbau / sonstiger Drucker',120,300]
 ];
 
