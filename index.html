@@ -221,6 +221,28 @@ details.gd summary:active{background:var(--fill)}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--ter)}
 .dots i.on{background:var(--label)}
 .wnav{display:grid;gap:10px;padding-bottom:6px}
+.opt{display:inline-block;font-size:12px;font-weight:600;line-height:1;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:2px;text-transform:none}
+.nofile{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:15px;line-height:1.4;border-bottom:.5px solid var(--sep)}
+.nofile b{display:block;font-size:16px}
+.nofile .ico{background:var(--green)}
+.lnk{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+html.desk .m-only{display:none!important}
+html:not(.desk) .d-only{display:none!important}
+.xfer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px;font-size:13px;color:var(--sec);text-align:center;line-height:1.3}
+.xfer b{display:block;color:var(--label);font-size:14px;margin-top:6px}
+.xfer i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fill);margin:0 auto;font-style:normal;font-weight:700;color:var(--blue)}
+@media(min-width:900px){
+ .tabbar{top:0;bottom:auto;border-top:0;border-bottom:.5px solid var(--sep);padding:8px max(32px,env(safe-area-inset-right,0px)) 8px max(32px,env(safe-area-inset-left,0px))}
+ .tabbar nav{max-width:1100px;display:flex;gap:6px;justify-content:flex-start}
+ .tabbar button{flex-direction:row;font-size:15px;gap:8px;min-height:40px;padding:0 14px;border-radius:9px}
+ .tabbar button svg{width:20px;height:20px}
+ .tabbar button[aria-selected=true]{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+ .tabbar button:hover{background:var(--fill)}
+ body{padding-top:57px}
+ main{padding-bottom:60px}
+ header{padding-top:8px}
+ .toast{top:72px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -270,7 +292,7 @@ details.gd summary:active{background:var(--fill)}
    <div class="gh">So geht's</div>
    <div class="group intro">
     <ol>
-     <li><i>1</i><span><b>Datei wählen</b><br>Die Datei aus deinem Slicer (z. B. Bambu Studio, Prusa, Cura) öffnen. Oder die Werte einfach eintippen.</span></li>
+     <li><i>1</i><span><b>Gramm und Druckzeit eintragen</b><br>Die zwei Zahlen zeigt dir jeder Slicer nach dem Slicen an. Einfach abtippen, fertig. Eine Datei brauchst du dafür nicht.</span></li>
      <li><i>2</i><span><b>Filament prüfen</b><br>Passt die Farbe? Deine Spulen trägst du einmal unter „Filamente“ ein.</span></li>
      <li><i>3</i><span><b>Preis ablesen</b><br>Unten steht der Preis. Mit „Preis teilen“ schickst du ihn direkt per WhatsApp.</span></li>
     </ol>
@@ -278,30 +300,31 @@ details.gd summary:active{background:var(--fill)}
    </div>
   </div>
 
-  <div class="group" id="jobEx" style="margin-top:20px"><div class="banner"><span class="ex">Beispiel</span><span><b>Das ist eine Beispiel-Kalkulation.</b>Alle Werte sind ausgedacht. Tippe oben rechts auf „Neu“ oder wähle eine Slicer-Datei.</span></div></div>
-  <div class="gh">Slicer-Datei</div>
+  <div class="group" id="jobEx" style="margin-top:20px"><div class="banner"><span class="ex">Beispiel</span><span><b>Das ist eine Beispiel-Kalkulation.</b>Alle Werte sind ausgedacht. Tippe oben rechts auf „Neu“ und trag deine eigenen Werte ein.</span></div></div>
+  <div class="gh">Werte automatisch ausfüllen <span class="opt">optional</span></div>
   <div class="group">
+   <div class="nofile"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Du brauchst keine Datei.</b>Trag Gramm und Druckzeit einfach unten ein. Die Slicer-Datei ist nur ein Extra: Sie spart dir das Abtippen. <button class="lnk" type="button" data-help="gRead">Wo finde ich die Werte?</button></span></div>
    <label class="filebtn" id="drop">
     <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>
-    <span><b>Datei auswählen</b><span>Zeit und Gewicht werden automatisch übernommen</span></span>
+    <span><b>Slicer-Datei laden (optional)</b><span class="m-only">Füllt Zeit, Gewicht und Filamente automatisch aus</span><span class="d-only">Datei hierher ziehen oder klicken. Füllt alles automatisch aus.</span></span>
     <input type="file" id="file" accept=".gcode,.gco,.g,.bgcode,.3mf">
    </label>
    <div id="fileNote" class="row note" hidden></div>
   </div>
-  <div class="gf">Funktioniert mit Bambu Studio, OrcaSlicer, PrusaSlicer, Cura, Creality Print, SuperSlicer, Elegoo-, Anycubic- und QIDI-Slicer, Simplify3D und ideaMaker. Am besten als <b>.gcode</b> oder <b>.gcode.3mf</b> exportieren.</div>
+  <div class="gf">Wer mag: Funktioniert mit Bambu Studio, OrcaSlicer, PrusaSlicer, Cura, Creality Print, SuperSlicer, Elegoo-, Anycubic- und QIDI-Slicer, Simplify3D und ideaMaker (.gcode, .bgcode oder .gcode.3mf).</div>
 
   <div class="gh">Druck</div>
   <div class="group">
    <label class="row"><span class="l">Name</span><span class="v wide"><input id="j-name" data-k="name" placeholder="z. B. Handyhalter"></span></label>
    <label class="row"><span class="l">Drucker</span><span class="v wide"><select id="j-printer" data-k="printer"></select></span></label>
    <label class="row"><span class="l">Dein Strompreis<small>„Arbeitspreis“ auf der Stromrechnung</small></span><span class="v"><input data-kwh="1" inputmode="decimal" placeholder="35"><span>ct/kWh</span></span></label>
-   <div class="row"><span class="l">Druckzeit</span><span class="time"><input id="j-h" data-k="h" inputmode="numeric" placeholder="0" aria-label="Stunden"><span>Std</span><input id="j-m" data-k="m" inputmode="numeric" placeholder="0" aria-label="Minuten"><span>Min</span></span></div>
+   <div class="row"><span class="l">Druckzeit<small>steht im Slicer nach dem Slicen</small></span><span class="time"><input id="j-h" data-k="h" inputmode="numeric" placeholder="0" aria-label="Stunden"><span>Std</span><input id="j-m" data-k="m" inputmode="numeric" placeholder="0" aria-label="Minuten"><span>Min</span></span></div>
    <div class="row"><span class="l">Stückzahl<small>Teile, die dieser Druck ergibt</small></span><span class="stepper"><button type="button" data-step="-1" aria-label="weniger">−</button><input id="j-qty" data-k="qty" inputmode="numeric" aria-label="Stückzahl"><button type="button" data-step="1" aria-label="mehr">+</button></span></div>
   </div>
 
   <div class="gh">Filament</div>
   <div class="group" id="mats"></div>
-  <div class="gf">Gramm stehen im Slicer nach dem Slicen. Stützen sind darin schon enthalten.</div>
+  <div class="gf">Die Gramm zeigt dir der Slicer nach dem Slicen an, Stützen sind schon dabei. <button class="lnk" type="button" data-help="gRead">Wo genau steht das?</button></div>
 
   <div class="gh">Deine Arbeit</div>
   <div class="group">
@@ -348,7 +371,7 @@ details.gd summary:active{background:var(--fill)}
  <div class="group" id="filEx" style="margin-top:20px"></div>
  <div class="gh" id="filSum">Deine Spulen</div>
  <div class="group" id="filList"></div>
- <div class="gf">Antippen zum Bearbeiten. Nach einem Druck beim Ergebnis auf „Filament abbuchen“ tippen, dann stimmt die Restmenge.<br><br><b>Deine Filamente sind nur auf diesem Gerät gespeichert.</b> Für ein anderes Handy: Mehr → Backup.</div>
+ <div class="gf">Antippen zum Bearbeiten. Nach einem Druck beim Ergebnis auf „Filament abbuchen“ tippen, dann stimmt die Restmenge.<br><br><b>Deine Filamente sind nur auf diesem Gerät gespeichert.</b> Für Handy ↔ PC: <button class="lnk" type="button" data-goto-more="1">Mehr → Alle Daten exportieren</button>.</div>
 </div>
 
 <!-- ============ DRUCKER ============ -->
@@ -364,8 +387,28 @@ details.gd summary:active{background:var(--fill)}
  <div class="gh">Hilfe</div>
  <div class="group">
   <button class="row tap" type="button" data-help="1"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg></span><span class="l">Anleitung<small>Alles Schritt für Schritt erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
-  <button class="row tap" type="button" data-welcome="1"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="l">Als App aufs Handy<small>Willkommens-Hinweise nochmal ansehen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
+  <button class="row tap" type="button" data-welcome="1"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="l"><span class="m-only">Als App aufs Handy</span><span class="d-only">Als Programm installieren</span><small>Willkommens-Hinweise nochmal ansehen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
  </div>
+
+ <div class="gh">Wo sind meine Daten? Nur auf diesem Gerät</div>
+ <div class="group">
+  <div class="row" style="padding-block:12px;display:block;font-size:15px;line-height:1.45">Deine Filamente, Drucker, Einstellungen und Preise sind <b>nur auf diesem <span class="devname">Gerät</span></b> gespeichert, und zwar im Browser. Nicht im Internet, nicht bei GitHub. Jeder Freund hat seine eigenen Daten.
+   <span class="d-only"><br><br><b>Am PC:</b> Die Daten gehören zu dem Browser, mit dem du die Seite öffnest (z. B. Chrome). Ein anderer Browser oder ein Inkognito-Fenster startet leer. Löschst du im Browser die Cookies und Websitedaten, sind die Daten weg. Exportiere sie vorher.</span>
+   <span class="m-only"><br><br><b>Wichtig fürs iPhone:</b> Leg die Seite über Teilen → „Zum Home-Bildschirm“ als App ab. Sonst kann Safari die Daten löschen, wenn du sie länger als 7 Tage nicht öffnest.</span></div>
+ </div>
+
+ <div class="gh">Daten mitnehmen · Handy ↔ PC</div>
+ <div class="group">
+  <button class="row tap" type="button" id="xExport"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><span class="l">Alle Daten exportieren<small>Eine Datei mit Filamenten, Druckern, Einstellungen und Preisen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></button>
+  <label class="row tap" style="cursor:pointer"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><span class="l">Daten importieren<small>Export-Datei von einem anderen Gerät öffnen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg><input type="file" id="xFile" accept=".json,application/json,text/plain" hidden></label>
+  <div class="xfer"><span><i>1</i><b>Exportieren</b>auf dem Gerät mit deinen Daten</span><span><i>2</i><b>Datei schicken</b>AirDrop, E-Mail, WhatsApp an dich</span><span><i>3</i><b>Importieren</b>auf dem anderen Gerät</span></div>
+ </div>
+ <div class="gf">Am PC landet die Export-Datei im Ordner „Downloads“. Auf dem Handy öffnet sich das Teilen-Menü, damit du sie direkt verschicken kannst.</div>
+ <details class="group" style="margin-top:12px" id="xTextBox"><summary class="row link" style="list-style:none">Ohne Datei: als Text kopieren / einfügen</summary>
+  <button class="row tap" type="button" id="bkCopy"><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span class="l">Daten als Text kopieren<small>z. B. in eine Notiz oder Nachricht an dich einfügen</small></span></button>
+  <textarea id="bkText" placeholder="Kopierten Text hier einfügen …"></textarea>
+  <button class="row link" type="button" id="bkLoad">Eingefügten Text importieren</button>
+ </details>
 
  <div class="gh">Gespeicherte Preise</div>
  <div class="group" id="histList"></div>
@@ -395,19 +438,6 @@ details.gd summary:active{background:var(--fill)}
   <label class="row"><span class="l">Mit Emojis</span><input type="checkbox" class="switch" id="s-emoji"></label>
  </div>
  <div class="gf">Der Satz ist ein Vorschlag. Ändere ihn oder lass das Feld leer, wenn du keinen Schlusssatz willst.</div>
-
- <div class="gh">Wo sind meine Daten? Nur auf diesem Gerät</div>
- <div class="group">
-  <div class="row" style="padding-block:12px;display:block;font-size:15px;line-height:1.45">Deine Filamente, Drucker und Preise sind <b>nur auf diesem Gerät</b> in diesem Browser gespeichert. Nicht im Internet und nicht bei GitHub. Jeder Freund hat seine eigenen Daten.<br><br><b>Wichtig fürs iPhone:</b> Öffne die Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Dann ist sie wie eine App da, und Safari löscht die Daten nicht, wenn du sie mal länger nicht benutzt.</div>
-  <button class="row link" type="button" id="bkCopy">Backup kopieren</button>
-  <a class="row link" id="bkDl" download="3d-kalkulator-backup.json" href="#">Backup als Datei sichern</a>
-  <label class="row link" style="cursor:pointer">Backup-Datei laden<input type="file" id="bkFile" accept=".json,application/json" hidden></label>
- </div>
- <div class="gf">Mit einem Backup nimmst du deine Daten auf ein anderes Gerät mit.</div>
- <div class="group" style="margin-top:12px">
-  <textarea id="bkText" placeholder="Oder Backup-Text hier einfügen …"></textarea>
-  <button class="row link" type="button" id="bkLoad">Eingefügtes Backup laden</button>
- </div>
 
  <div class="group" style="margin-top:26px">
   <button class="row link" type="button" id="introAgain">Kurz-Anleitung bei „Genau“ wieder anzeigen</button>
@@ -505,18 +535,18 @@ details.gd summary:active{background:var(--fill)}
    <p>Dieser Rechner sagt dir, was ein 3D-Druck wirklich kostet und was du dafür verlangen kannst.</p>
    <div class="group">
     <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span><b>Schnell</b>Preis in 10 Sekunden schätzen.</span></div>
-    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Slicer-Datei laden, alle Kosten werden eingerechnet.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Gramm und Zeit eintippen, alle Kosten werden eingerechnet. Eine Slicer-Datei ist möglich, aber nicht nötig.</span></div>
     <div class="feat"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span><span><b>Teilen</b>Fertige Preis-Nachricht für WhatsApp.</span></div>
    </div>
   </div></div>
   <div class="wpage" data-p="1" hidden><div class="welcome">
    <div class="big" style="background:linear-gradient(160deg,#8e8e93,#636366)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></div>
    <h2>Deine Daten bleiben bei dir</h2>
-   <p>Alles, was du einträgst, wird <b>nur auf diesem Handy</b> gespeichert. Nichts geht ins Internet.</p>
+   <p>Alles, was du einträgst, wird <b>nur auf diesem <span class="devname">Gerät</span></b> in diesem Browser gespeichert. Nichts geht ins Internet.</p>
    <div class="group">
     <div class="feat"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Eigene Daten</b>Jeder hat seine eigenen Filamente, Drucker und Preise.</span></div>
     <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span><b>Beispiele</b>Was orange mit „Beispiel“ markiert oder grau ist, ist nur zum Ausprobieren. Trag deine eigenen Werte ein.</span></div>
-    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><span><b>Backup</b>Unter „Mehr“ kannst du deine Daten sichern und aufs nächste Handy mitnehmen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><span><b>Exportieren</b>Unter „Mehr“ → „Alle Daten exportieren“ nimmst du alles mit, vom Handy zum PC und umgekehrt.</span></div>
    </div>
   </div></div>
   <div class="wpage" data-p="2" hidden><div class="welcome">
@@ -525,7 +555,7 @@ details.gd summary:active{background:var(--fill)}
    <p>Unten auf dem Bildschirm sind fünf Bereiche. Oben rechts findest du immer <b>Hilfe</b>.</p>
    <div class="group">
     <div class="feat"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span><b>Schnell</b>Grobe Preisfrage in Sekunden beantworten.</span></div>
-    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Slicer-Datei laden und exakt rechnen.</span></div>
+    <div class="feat"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span><b>Genau</b>Gramm und Zeit eintippen und exakt rechnen. Slicer-Datei optional.</span></div>
     <div class="feat"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Filamente</b>Deine Spulen mit Preis und Restmenge.</span></div>
     <div class="feat"><span class="ico" style="background:var(--indigo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 7.5h10M12 7.5v4M6.5 17h11"/></svg></span><span><b>Drucker</b>Dein Drucker aus über 130 Modellen.</span></div>
     <div class="feat"><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span><b>Mehr</b>Strompreis, Startwerte, gespeicherte Preise, Backup, Anleitung.</span></div>
@@ -542,8 +572,8 @@ details.gd summary:active{background:var(--fill)}
   </div></div>
   <div class="wpage" data-p="3" hidden><div class="welcome">
    <div class="big" style="background:linear-gradient(160deg,#34c759,#248a3d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
-   <h2>Als App aufs Handy</h2>
-   <p>Mit einem eigenen Symbol auf dem Home-Bildschirm öffnest du den Rechner wie eine App. Ohne App Store und kostenlos.</p>
+   <h2 class="m-only">Als App aufs Handy</h2><h2 class="d-only">Schnell wiederfinden</h2>
+   <p class="m-only">Mit einem eigenen Symbol auf dem Home-Bildschirm öffnest du den Rechner wie eine App. Ohne App Store und kostenlos.</p><p class="d-only">Installiere den Rechner als kleines Programm oder setz ein Lesezeichen. Aufs Handy bekommst du ihn genauso.</p>
    <div class="group" style="padding:14px 16px 4px;font-size:15px;line-height:1.45"><div class="appsteps"></div></div>
   </div></div>
   <div class="dots" id="wDots"><i class="on"></i><i></i><i></i><i></i></div>
@@ -582,15 +612,15 @@ details.gd summary:active{background:var(--fill)}
 <p>Mit <span class="kbd">Genauer rechnen</span> übernimmst du alles in die genaue Kalkulation.</p></div></details><details class="gd"><summary><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span class="l">Genau rechnen<small>Mit allen Kosten</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
 <ol class="steps">
 <li><span>Unten auf <span class="kbd">Genau</span> tippen und oben rechts auf <span class="kbd">Neu</span>.</span></li>
-<li><span>Bei „Slicer-Datei“ auf <b>Datei auswählen</b> tippen. Zeit, Gewicht und Filamente werden automatisch eingetragen. Ohne Datei trägst du sie einfach selbst ein.</span></li>
+<li><span><b>Druckzeit</b> und bei „Filament“ die <b>Gramm</b> eintippen. Beides zeigt dir dein Slicer nach dem Slicen an (siehe „Gramm &amp; Zeit im Slicer ablesen“). <i>Optional:</i> Stattdessen die Slicer-Datei laden, dann wird alles automatisch eingetragen.</span></li>
 <li><span>Prüfen, ob das <b>richtige Filament</b> ausgewählt ist. Bei mehreren Farben gibt es mehrere Zeilen.</span></li>
 <li><span><b>Deine Arbeit</b>: Minuten fürs Vorbereiten und Nacharbeiten eintragen. Für Freunde gratis? Stundenlohn auf 0 setzen.</span></li>
 <li><span><b>Extras</b> wie Magnete oder Schrauben, Verpackung und Versand eintragen, falls nötig.</span></li>
 <li><span>Bei „Preis“ wählen: <b>Selbstkosten</b>, <b>Freunde</b> (+15 %) oder <b>Verkauf</b> (+40 %).</span></li>
 <li><span>Unten steht der Preis mit der genauen Aufteilung. <span class="kbd">Preis teilen</span> schickt ihn weiter.</span></li>
 </ol>
-<div class="tip">Mit dem Schalter <b>Profi-Optionen</b> stellst du Ausschuss, Fehldruck-Risiko, Trocknen, Rundung und PayPal-Gebühren ein.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/></svg></span><span class="l">Slicer-Datei bekommen<small>Für jeden Slicer erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
-<p>Die Datei muss <b>gesliced</b> sein, sonst stehen keine Zeiten drin. So exportierst du sie:</p>
+<div class="tip">Mit dem Schalter <b>Profi-Optionen</b> stellst du Ausschuss, Fehldruck-Risiko, Trocknen, Rundung und PayPal-Gebühren ein.</div></div></details><details class="gd" id="gRead"><summary><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="l">Gramm &amp; Zeit im Slicer ablesen<small>Ohne Datei, für jeden Slicer</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody"><p>Nach dem <b>Slicen</b> zeigt dir jeder Slicer zwei Zahlen an: die <b>Druckzeit</b> und das <b>Gewicht in Gramm</b>. Die tippst du im Rechner ab, mehr braucht es nicht.</p><h4>Bambu Studio / OrcaSlicer</h4><p>Nach „Platte slicen“ rechts oben in der Übersicht: <b>Gesamtzeit</b> und <b>Filament (g)</b>, bei mehreren Farben pro Farbe.</p><h4>PrusaSlicer / SuperSlicer</h4><p>Rechts unten in der <b>Slice-Info</b>: „Benutztes Filament (g)“ und „Geschätzte Druckzeit (normal)“.</p><h4>Cura</h4><p>Unten rechts steht die Zeit. Ein Klick auf das kleine <b>Info-Symbol</b> daneben zeigt das Gewicht in g.</p><h4>Creality Print, Elegoo, Anycubic, QIDI</h4><p>Nach dem Slicen in der Vorschau-Übersicht: <b>Zeit</b> und <b>Gewicht</b>.</p><h4>Simplify3D / ideaMaker</h4><p>In der Zusammenfassung nach dem Slicen: „Build time“ bzw. „Print time“ und „Plastic weight“ bzw. „Filament weight“.</p><div class="tip">Zeigt dein Slicer nur Meter statt Gramm? Faustregel für PLA mit 1,75 mm: <b>1 Meter ≈ 3 Gramm</b>.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/></svg></span><span class="l">Slicer-Datei laden <span class="opt">optional</span><small>Nur ein Extra, spart das Abtippen</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<p><b>Du brauchst die Datei nicht.</b> Gramm und Zeit kannst du immer auch selbst eintippen. Die Datei ist nur bequemer. Sie muss <b>gesliced</b> sein, sonst stehen keine Zeiten drin. So exportierst du sie:</p>
 <h4>Bambu Studio / OrcaSlicer</h4>
 <ol class="steps"><li><span>Auf <b>Platte slicen</b> klicken.</span></li><li><span>Oben rechts neben „Drucken“ auf den kleinen Pfeil → <b>Druckplatte exportieren</b> bzw. „Export plate sliced file“.</span></li><li><span>Du bekommst eine <b>.gcode.3mf</b>-Datei. Mehrere Platten werden zusammengerechnet.</span></li></ol>
 <h4>PrusaSlicer / SuperSlicer</h4>
@@ -639,15 +669,9 @@ details.gd summary:active{background:var(--fill)}
 <p><b>Filament abbuchen</b> zieht die verbrauchten Gramm (plus Ausschuss) von deinen Spulen ab. Tippe zweimal, damit es nicht aus Versehen passiert. So siehst du bei „Filamente“ immer, wie viel noch da ist.</p>
 <div class="tip">Wird eine Spule knapp, warnt der Kalkulator beim Rechnen.</div></div></details></div>
   <div class="gh">Gut zu wissen</div>
-  <div class="group"><details class="gd"><summary><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="l">Wo sind meine Daten?<small>Backup und Handywechsel</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+  <div class="group"><details class="gd"><summary><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="l">Wo sind meine Daten?<small>Handy, PC, Export und Import</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
 <p>Alles, was du einträgst, wird <b>nur auf diesem Gerät</b> im Browser gespeichert. Es geht nichts ins Internet, nicht zu GitHub und nicht an den Ersteller. Jeder Freund hat seine eigenen Daten.</p>
-<h4>Daten aufs neue Handy mitnehmen</h4>
-<ol class="steps">
-<li><span>Auf dem alten Handy: <span class="kbd">Mehr</span> → <b>Backup kopieren</b>.</span></li>
-<li><span>Den Text dir selbst schicken, z. B. per Notiz, E-Mail oder WhatsApp an dich.</span></li>
-<li><span>Auf dem neuen Handy: <span class="kbd">Mehr</span> → Text ins Feld <b>„Backup-Text hier einfügen“</b> → <b>Eingefügtes Backup laden</b>.</span></li>
-</ol>
-<div class="tip"><b>Achtung:</b> Wenn du im Browser „Verlauf und Websitedaten löschen“ wählst, sind die Daten weg. Mach vorher ein Backup.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H6.5l6 8-6 8H17"/></svg></span><span class="l">Was wird alles berechnet?<small>Die Rechnung erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
+<h4>Handy oder Computer?</h4><p>Auf dem <b>Handy</b> liegen die Daten im Browser des Handys bzw. in der App auf dem Home-Bildschirm. Auf dem <b>PC</b> liegen sie im Browser, mit dem du die Seite öffnest (z. B. Chrome, Edge, Firefox oder Safari). Ein anderer Browser, ein anderes Gerät oder ein privates Fenster (Inkognito) startet jeweils leer.</p><h4>Daten vom Handy an den PC (oder umgekehrt)</h4><ol class="steps"><li><span>Auf dem Gerät mit deinen Daten: <span class="kbd">Mehr</span> → <b>Alle Daten exportieren</b>.</span></li><li><span>Die Datei an dich selbst schicken: per AirDrop, E-Mail, WhatsApp an dich, iCloud oder Google Drive. Am PC landet sie im Ordner <b>Downloads</b>.</span></li><li><span>Auf dem anderen Gerät: <span class="kbd">Mehr</span> → <b>Daten importieren</b> → die Datei auswählen.</span></li><li><span>Wählen: <b>Hinzufügen</b> (behält, was schon da ist) oder <b>Ersetzen</b> (alles wie auf dem anderen Gerät).</span></li></ol><div class="tip"><b>Achtung:</b> Wenn du im Browser „Verlauf und Websitedaten löschen“ bzw. „Cookies und Websitedaten löschen“ wählst, sind die Daten weg. Exportiere vorher.</div></div></details><details class="gd"><summary><span class="ico" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H6.5l6 8-6 8H17"/></svg></span><span class="l">Was wird alles berechnet?<small>Die Rechnung erklärt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
 <ol class="steps">
 <li><span><b>Material</b>: Gramm × Preis pro Gramm deiner Spule, plus Ausschuss.</span></li>
 <li><span><b>Strom</b>: Watt des Druckers × Stunden (plus Aufheizen) × Strompreis. Bei ABS, ASA usw. mehr, wegen höherer Temperaturen. Dazu der Trockner, wenn eingetragen.</span></li>
@@ -657,7 +681,7 @@ details.gd summary:active{background:var(--fill)}
 <li><span><b>Extras und Verpackung</b>.</span></li>
 <li><span>Alles zusammen ergibt die <b>Selbstkosten</b>. Darauf kommt dein <b>Aufschlag</b>, dann <b>Versand</b> (ohne Aufschlag) und eventuell die <b>PayPal-Gebühr</b>. Am Ende wird aufgerundet.</span></li>
 </ol></div></details><details class="gd"><summary><span class="ico" style="background:var(--gray)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5M12 18.5h.01"/></svg></span><span class="l">Häufige Fragen<small>Wenn etwas nicht passt</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></summary><div class="gbody">
-<h4>Der Preis wirkt zu hoch</h4><p>Meist ist es die <b>Arbeitszeit</b>. Für Freunde den Stundenlohn auf 0 setzen oder die Minuten verkleinern.</p>
+<h4>Brauche ich eine G-Code-Datei?</h4><p><b>Nein.</b> Trag einfach Gramm und Druckzeit selbst ein. Die Datei ist nur ein bequemes Extra.</p><h4>Der Preis wirkt zu hoch</h4><p>Meist ist es die <b>Arbeitszeit</b>. Für Freunde den Stundenlohn auf 0 setzen oder die Minuten verkleinern.</p>
 <h4>Die Datei wird nicht erkannt</h4><p>Ist sie gesliced? Nur fertig geslicte Dateien (.gcode, .bgcode, .gcode.3mf) enthalten Zeit und Gewicht. Eine normale Projekt-.3mf oder .stl geht nicht.</p>
 <h4>Falsches Filament zugeordnet</h4><p>Einfach in der Filament-Zeile die richtige Spule auswählen.</p>
 <h4>Was bedeutet „Beispiel“?</h4><p>Vorausgefüllte Werte zum Ausprobieren. Graue, schräge Zahlen sind Beispielwerte, bis du eigene einträgst. Beispiel-Spulen und -Drucker kannst du mit einem Tipp löschen.</p>
@@ -665,6 +689,19 @@ details.gd summary:active{background:var(--fill)}
  </div>
 </dialog>
 
+<dialog class="sheet" id="iSheet">
+ <div class="shead"><button type="button" data-close>Abbrechen</button><b>Daten importieren</b><span></span></div>
+ <div class="sbody">
+  <div class="gh" style="margin-top:20px">In der Datei</div>
+  <div class="group" id="iSum"></div>
+  <div class="gh">Wie importieren?</div>
+  <div class="btns" style="margin-top:0">
+   <button class="btn pri" type="button" id="iMerge">Zu meinen Daten hinzufügen</button>
+   <button class="btn" type="button" id="iReplace" style="color:var(--red)">Alles ersetzen</button>
+  </div>
+  <div class="gf"><b>Hinzufügen:</b> Deine jetzigen Daten bleiben, neue kommen dazu. Gleiche Einträge werden aktualisiert.<br><b>Ersetzen:</b> Alles auf diesem Gerät wird durch die Datei ersetzt.</div>
+ </div>
+</dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -1105,12 +1142,33 @@ $('#histList').addEventListener('click',e=>{const t=e.target.closest('button');i
  if(t.dataset.hl){S.job={...clone(DEF.job),...clone(h.job),ex:false};save();show('calc');toast('Geöffnet')}
  if(t.dataset.hd){if(!t.dataset.armed){t.dataset.armed='1';t.textContent='Löschen?';t.style.fontSize='15px';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='⊖';t.style.fontSize=''}},3000);return}
   S.history=S.history.filter(x=>x.id!==id);save();renderHist()}});
-function fillSettings(){$('#s-msgEnd').value=S.settings.msgEnd||'';$('#s-emoji').checked=!!S.settings.emoji;$$('[data-s]').forEach(el=>{const k=el.dataset.s;el.placeholder='Bsp. '+de(DEF.settings[k]);if(document.activeElement!==el)el.value=isEx(k)?'':de(S.settings[k])});try{$('#bkDl').href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}))}catch(e){}}
+function fillSettings(){$('#s-msgEnd').value=S.settings.msgEnd||'';$('#s-emoji').checked=!!S.settings.emoji;$$('[data-s]').forEach(el=>{const k=el.dataset.s;el.placeholder='Bsp. '+de(DEF.settings[k]);if(document.activeElement!==el)el.value=isEx(k)?'':de(S.settings[k])});}
 $('#v-more').addEventListener('input',e=>{const k=e.target.dataset.s;if(!k)return;S.settings[k]=e.target.value.trim()===''?null:num(e.target.value);save()});
-$('#bkCopy').addEventListener('click',async()=>{const txt=JSON.stringify(S);if(!await copyText(txt,'Backup kopiert. Zum Beispiel in Notizen einfügen.'))$('#bkText').value=txt});
-function loadBackup(txt){try{const o=JSON.parse(txt);if(!o||!Array.isArray(o.filaments))throw 0;S=merge(o);save();fillSettings();renderHist();toast('Backup geladen')}catch(e){toast('Das ist kein gültiges Backup')}}
-$('#bkLoad').addEventListener('click',()=>loadBackup($('#bkText').value));
-$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)loadBackup(await f.text());e.target.value=''});
+const CAN_DL=true;
+$('#bkCopy').addEventListener('click',async()=>{const txt=JSON.stringify(S);if(!await copyText(txt,'Daten kopiert. Jetzt z. B. in eine Notiz einfügen.')){$('#bkText').value=txt;$('#bkText').select()}});
+const stamp=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('#xExport').addEventListener('click',async()=>{const data={app:'3d-druck-kalkulator',version:2,exported:new Date().toISOString(),...S};const txt=JSON.stringify(data,null,1);const name=`druckpreis-daten-${stamp()}.json`;
+ if(!CAN_DL){if(!await copyText(JSON.stringify(S),'Daten als Text kopiert.')){$('#xTextBox').open=true;$('#bkText').value=JSON.stringify(S)}return}
+ const file=new File([txt],name,{type:'application/json'});
+ if(!document.documentElement.classList.contains('desk')&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Druckpreis-Daten'});toast('Exportiert');return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+ toast(document.documentElement.classList.contains('desk')?`Gespeichert in „Downloads“: ${name}`:'Datei gespeichert (Downloads bzw. Dateien-App)')});
+let pending=null;
+function parseImport(txt){const o=JSON.parse(txt);if(!o||!Array.isArray(o.filaments))throw 0;return o}
+function openImport(o){pending=o;const st=o.settings||{};const ownSet=Object.keys(st).filter(k=>st[k]!==null&&st[k]!==''&&typeof st[k]==='number').length;
+ $('#iSum').innerHTML=[['Filamente',o.filaments.filter(f=>!f.ex).length],['Drucker',(o.printers||[]).filter(p=>!p.ex).length],['Gespeicherte Preise',(o.history||[]).length],['Eigene Einstellungen',ownSet]]
+  .map(([t,n])=>`<div class="row"><span class="l">${t}</span><span class="num">${n}</span></div>`).join('')+(o.exported?`<div class="gf" style="padding-bottom:10px">Exportiert am ${new Date(o.exported).toLocaleString('de-DE')}</div>`:'');
+ openSheet($('#iSheet'))}
+function tryImport(txt){try{openImport(parseImport(txt))}catch(e){toast('Das ist keine gültige Export-Datei')}}
+function afterImport(msg){save();closeSheet($('#iSheet'));pending=null;fillSettings();renderHist();fillKwh();toast(msg)}
+$('#iReplace').addEventListener('click',e=>arm(e.target,'Nochmal tippen: alles ersetzen',()=>{const o=pending;if(!o)return;S=merge(o);S.ui.welcomed=true;S.ui.v2=true;afterImport('Daten ersetzt')}));
+$('#iMerge').addEventListener('click',()=>{const o=merge(pending||{filaments:[]});const byId=(cur,inc)=>{const m=new Map(cur.map(x=>[x.id,x]));inc.forEach(x=>{if(!x.ex||!m.has(x.id))m.set(x.id,x)});return [...m.values()]};
+ S.filaments=byId(S.filaments,o.filaments);S.printers=byId(S.printers,o.printers);S.history=byId(S.history,o.history).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ for(const k in o.settings){const v=o.settings[k];if(v!==null&&v!==undefined&&v!=='')S.settings[k]=v}
+ afterImport('Daten hinzugefügt')});
+$('#bkLoad').addEventListener('click',()=>tryImport($('#bkText').value));
+$('#xFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)tryImport(await f.text());e.target.value=''});
+document.addEventListener('click',e=>{if(e.target.closest('[data-goto-more]')){show('more');setTimeout(()=>$('#xExport').scrollIntoView({behavior:'smooth',block:'center'}),100)}});
 $('#introAgain').addEventListener('click',()=>{S.ui.intro=true;save();show('calc')});
 $('#reset').addEventListener('click',e=>arm(e.target,'Nochmal tippen: wirklich ALLES löschen?',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.tab')}catch(err){}save=()=>{};toast('Alles gelöscht. Startet neu …');setTimeout(()=>location.reload(),700)}));
 
@@ -1129,6 +1187,9 @@ const isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navig
 const isAndroid=/Android/i.test(UA);
 const isStandalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok/i.test(UA);
+const isMobile=isIOS||isAndroid||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<900);
+document.documentElement.classList.toggle('desk',!isMobile);
+$$('.devname').forEach(el=>el.textContent=isMobile?(/iPad|Tablet/i.test(UA)||(isIOS&&navigator.maxTouchPoints>1&&innerWidth>700)?'Tablet':'Handy'):'Computer');
 const SHK='<span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>Teilen</span>';
 const KB=t=>`<span class="kbd">${t}</span>`;
 function appSteps(){
@@ -1142,12 +1203,13 @@ function appSteps(){
   <li><span>Oben rechts auf die <b>drei Punkte</b> ${KB('⋮')} tippen.</span></li>
   <li><span><b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b> antippen.</span></li>
   <li><span>Mit <b>„Hinzufügen“</b> bzw. „Installieren“ bestätigen. Das Symbol liegt jetzt bei deinen Apps.</span></li></ol>`;
- const pc=`<h4 style="margin-top:14px">Computer</h4><p>In Chrome oder Edge oben in der Adresszeile auf das kleine <b>Installieren-Symbol</b> klicken. Oder einfach ein Lesezeichen setzen.</p>`;
+ const pc=`<h4 style="margin-top:14px">Am Computer</h4><ol class="steps"><li><span><b>Chrome oder Edge:</b> rechts in der Adresszeile auf das kleine <b>Installieren-Symbol</b> (Bildschirm mit Pfeil) klicken → „Installieren“. Dann startet der Rechner wie ein eigenes Programm.</span></li><li><span><b>Safari am Mac:</b> Menü „Ablage“ → „Zum Dock hinzufügen“.</span></li><li><span><b>Firefox oder einfach so:</b> mit <b>Strg + D</b> (Mac: ⌘ + D) ein Lesezeichen setzen.</span></li></ol>`;
  let top='';
  if(isStandalone)top=`<div class="tip" style="background:color-mix(in srgb,var(--green) 18%,transparent)"><b>Super, du nutzt den Rechner schon als App.</b> Hier musst du nichts mehr tun.</div>`;
  else if(inApp)top=`<div class="tip"><b>Du bist gerade in einer anderen App</b> (z. B. WhatsApp). Öffne die Seite zuerst im richtigen Browser, siehe Schritt 1.</div>`;
  const why=`<div class="tip">Darum lohnt sich das: Safari löscht Daten von Webseiten, die man länger als 7 Tage nicht öffnet. Als App auf dem Home-Bildschirm passiert das nicht.</div>`;
- return top+(isAndroid?and+ios.replace('margin-top:0','margin-top:14px'):ios+and)+(isIOS||isAndroid?'':pc)+why}
+ if(!isMobile)return top+pc.replace('margin-top:14px','margin-top:0')+'<h4 style="margin-top:14px">Auf dem Handy</h4><p>Öffne denselben Link auf dem Handy. Auf dem iPhone: Safari → Teilen → „Zum Home-Bildschirm“. Auf Android: Chrome → ⋮ → „Zum Startbildschirm hinzufügen“.</p><div class="tip">Deine Daten am PC und am Handy sind getrennt. Mit „Mehr“ → „Alle Daten exportieren“ nimmst du sie mit.</div>';
+ return top+(isAndroid?and+ios.replace('margin-top:0','margin-top:14px'):ios+and)+why}
 $$('.appsteps').forEach(el=>el.innerHTML=appSteps());
 let wp=0;
 function wShow(i){wp=i;$$('#wSheet .wpage').forEach(p=>p.hidden=+p.dataset.p!==i);$$('#wDots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#wNext').textContent=i===3?'Los geht’s':'Weiter';$('#wSkip').hidden=i===3;$('#wSheet').scrollTop=0}
