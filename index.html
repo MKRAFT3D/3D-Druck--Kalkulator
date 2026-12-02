@@ -754,7 +754,7 @@ if(!S.ui.v2){const d=DEF.settings;['kwh','preheat','dryerW','rate','qwork','wast
  S.filaments.forEach(f=>{const e=DEF.filaments.find(x=>x.id===f.id&&x.name===f.name&&x.price===f.price);if(e)f.ex=true});
  S.printers.forEach(p=>{const e=DEF.printers.find(x=>x.id===p.id&&x.name===p.name&&x.w===p.w);if(e)p.ex=true});
  if(S.job.name===DEF.job.name)S.job.ex=true;S.ui.v2=true}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 let toastT;
@@ -1106,7 +1106,7 @@ function loadBackup(txt){try{const o=JSON.parse(txt);if(!o||!Array.isArray(o.fil
 $('#bkLoad').addEventListener('click',()=>loadBackup($('#bkText').value));
 $('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)loadBackup(await f.text());e.target.value=''});
 $('#introAgain').addEventListener('click',()=>{S.ui.intro=true;save();show('calc')});
-$('#reset').addEventListener('click',e=>arm(e.target,'Nochmal tippen: wirklich ALLES löschen?',()=>{S={settings:clone(DEF.settings),filaments:[],printers:[],job:{...clone(DEF.job),name:'',printer:'',h:'',m:'',qty:'1',mats:[],extras:[],pack:'',ship:'',prep:'',post:''},quick:{g:'',h:'',fid:'_m:PLA',qty:'1'},history:[],ui:{intro:true,adv:false}};save();fillSettings();renderHist();toast('Alles gelöscht')}));
+$('#reset').addEventListener('click',e=>arm(e.target,'Nochmal tippen: wirklich ALLES löschen?',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.tab')}catch(err){}save=()=>{};toast('Alles gelöscht. Startet neu …');setTimeout(()=>location.reload(),700)}));
 
 /* ---------- Strompreis in ct (überall gleich) ---------- */
 function fillKwh(){$$('[data-kwh]').forEach(el=>{el.placeholder='Bsp. 35';if(document.activeElement!==el)el.value=isEx('kwh')?'':de(Math.round(num(S.settings.kwh)*1000)/10)})}
